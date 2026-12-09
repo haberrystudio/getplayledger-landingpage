@@ -153,6 +153,29 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .cap-cta{position:absolute;left:0;top:calc(100% + 42px);padding:14px 22px;font-size:.95rem;white-space:nowrap}
 @media(max-width:860px){.cap-cta{display:none}}
 
+/* floor view: monitor, tabs, cursor */
+.tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:600 .82rem var(--display);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#201600}
+.tabs button:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+.tile.hid{display:none}
+.floor-grid{min-height:262px;align-content:start}
+@media(max-width:860px){.floor-grid{min-height:222px}}
+.feed b{margin-left:auto;font:700 .9rem var(--display);color:var(--yellow);white-space:nowrap}
+.cur{position:absolute;left:0;top:0;z-index:6;width:30px;height:30px;pointer-events:none;opacity:0;transition:transform .9s var(--ease),opacity .3s}
+.cur.on{opacity:1}
+.cur svg{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.cur i{position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;border:3px solid var(--yellow);opacity:0}
+.cur.tap i{animation:tapr .6s var(--ease)}
+.cur.tap svg{transform:scale(.88);transition:transform .15s}
+@keyframes tapr{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+@media(min-width:861px){
+  #floor::before{content:"";position:absolute;left:50%;bottom:-62px;width:300px;height:12px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(#22382f,#0a1612);box-shadow:0 18px 30px -10px rgba(0,0,0,.7)}
+  #floor::after{content:"";position:absolute;left:50%;bottom:-52px;width:110px;height:52px;transform:translateX(-50%);background:linear-gradient(90deg,#0c1814,#22382f 50%,#0c1814);clip-path:polygon(22% 0,78% 0,90% 100%,10% 100%);z-index:-1}
+  #floor{border:7px solid #0b1713;border-radius:22px;outline:1px solid rgba(233,242,236,.14)}
+}
+
 /* mobile-first conversion bits */
 .feed{display:flex;align-items:center;gap:8px;min-height:30px;margin:-4px 0 12px;font-size:.82rem;color:var(--dim)}
 .feed i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,106,92,.6);animation:live 1.6s infinite;flex:none}
@@ -194,7 +217,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   #floor .ui-title{font-size:1.02rem}
   #floor .pills{margin-bottom:8px}
   #floor .feed{margin:-2px 0 8px;min-height:20px;font-size:.76rem}
-  #floor .tile{min-height:56px;padding:7px 10px}
+  #floor .tile{min-height:50px;padding:6px 10px}
+  #floor .tabs{margin-bottom:8px}
+  #floor .tabs button{min-height:34px;padding:0 12px}
+  .tap-hint{display:none}
   #floor .tile .tn{font-size:.86rem}
   #floor .tile .tt{font-size:1rem}
   #floor .tile .ta{font-size:.7rem}
@@ -600,9 +626,11 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
             <div class="ui-collect"><span class="num" id="fCollect">₹0</span><small>still to collect</small></div>
           </div>
           <div class="pills" id="fPills"></div>
-          <div class="feed" id="feed" aria-live="off"><i></i><span id="feedTxt">Live from the counter</span></div>
+          <div class="feed" id="feed" aria-live="off"><i></i><span id="feedTxt">Live from the counter</span><b class="num" id="today">₹0 today</b></div>
+          <div class="tabs" id="fTabs" role="group" aria-label="Filter by platform"><button type="button" data-k="All" aria-pressed="true">All</button><button type="button" data-k="Snooker" aria-pressed="false">Snooker</button><button type="button" data-k="PlayStation" aria-pressed="false">PlayStation</button><button type="button" data-k="Xbox" aria-pressed="false">Xbox</button><button type="button" data-k="PC" aria-pressed="false">PC</button></div>
           <div class="floor-grid" id="fGrid"></div>
           <div class="tap-hint">Try it: tap a table to start it, stop it or settle it.</div>
+          <div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 3l14 8-6 1.500L10 19 5 3Z" fill="#fff" stroke="#031510" stroke-width="1.500" stroke-linejoin="round"/></svg><i></i></div>
           <div class="preview-tag">Design preview with sample data. Timers shown at 8x speed.</div>
         </figure>
         <div class="spot" id="spot" aria-hidden="true"><div><b>Snooker 2</b><small>Timer running, billed by the minute</small></div><div class="num" id="spotT">0:00:00</div><div class="num" id="spotA">₹0</div></div>
@@ -765,7 +793,7 @@ var amt=function(u){return u.st==='free'?0:Math.floor(el(u)/60)*u.rate+(u.food||
 var S2=units[1];
 
 /* ---------- floor ---------- */
-var userTouched=0;
+var userTouched=0,today=0,tab='All';
 var ICON={
  Snooker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
  PlayStation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.2 2L14.5 14h-5l-1.300 1.500A3 3 0 0 1 3 13.500V12a4 4 0 0 1 4-4Z"/><path d="M8 10.500v2M7 11.500h2"/></svg>',
@@ -782,7 +810,7 @@ units.forEach(function(u){
     var now=performance.now();
     if(u.st==='free'){u.base=-(now-T0)/1000*SPEED;u.st='run';u.food=0}
     else if(u.st==='run'){u.base=el(u);u.st='pay'}
-    else{u.st='free';u.base=0;u.food=0}
+    else{today+=amt(u);u.st='free';u.base=0;u.food=0}
     tick();
   };
   u.flip=flip;
@@ -793,12 +821,12 @@ units.forEach(function(u){
 function paintFloor(){
   var run=0,free=0,pay=0,collect=0;
   units.forEach(function(u){
-    var t=$('#t_'+u.id);t.className='tile '+u.st+(u.focus?' focus':'');
+    var t=$('#t_'+u.id);t.className='tile '+u.st+(u.focus?' focus':'')+(tab!=='All'&&u.kind!==tab?' hid':'');
     if(u.st==='free'){free++;$('.tt',t).textContent='Free';$('.ta',t).textContent='Ready to play'}
     else if(u.st==='run'){run++;$('.tt',t).textContent=fmt(el(u));$('.ta',t).textContent=inr(amt(u))+' so far'}
     else{pay++;collect+=amt(u);$('.tt',t).textContent=inr(amt(u));$('.ta',t).textContent='To collect, '+fmt(u.base)+' played'}
   });
-  $('#fCollect').textContent=inr(collect);
+  $('#fCollect').textContent=inr(collect);$('#today').textContent=inr(today)+' today';
   var spT=$('#spotT');if(spT){spT.textContent=S2.st==='run'?fmt(el(S2)):S2.st==='pay'?'To collect':'Free';$('#spotA').textContent=S2.st==='free'?'':inr(amt(S2))+' so far'}
   $('#fPills').innerHTML='<span class="pill"><i style="background:var(--yellow)"></i>'+run+' running</span><span class="pill"><i style="background:var(--chalk)"></i>'+free+' free</span><span class="pill"><i style="background:var(--red)"></i>'+pay+' to pay</span>';
 }
@@ -844,30 +872,47 @@ tick();setInterval(tick,250);
 
 /* ---------- live reel on the floor view ---------- */
 var snap=units.map(function(u){return {st:u.st,base:u.base,food:u.food}});
-var feedEl=$('#feedTxt'),feedI=0;
+var feedEl=$('#feedTxt'),floorEl=$('#floor'),cur=$('#cur'),tabsEl=$('#fTabs');
+function setTab(k){
+  tab=k;$$('button',tabsEl).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false')});
+  tick();
+}
+tabsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;userTouched=performance.now();setTab(b.getAttribute('data-k'))});
 function say(t,id){
   feedEl.classList.add('sw');
-  setTimeout(function(){feedEl.textContent=t;feedEl.classList.remove('sw')},260);
+  setTimeout(function(){feedEl.textContent=t;feedEl.classList.remove('sw')},200);
   var tl=id&&$('#t_'+id);if(tl){tl.classList.remove('flash');void tl.offsetWidth;tl.classList.add('flash')}
 }
 var U=function(id){return units.filter(function(x){return x.id===id})[0]};
+function relPos(n){var x=0,y=0;while(n&&n!==floorEl){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return [x,y]}
+function play(target,fn){
+  var n=typeof target==='string'?$(target):target,p=relPos(n);
+  cur.classList.add('on');
+  cur.style.transform='translate('+(p[0]+n.offsetWidth*.55)+'px,'+(p[1]+n.offsetHeight*.5)+'px)';
+  setTimeout(function(){cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap')},950);
+  setTimeout(function(){fn();tick()},1100);
+  setTimeout(function(){cur.classList.remove('tap')},1800);
+}
+var tabBtn=function(k){return '#fTabs [data-k="'+k+'"]'};
 var script=[
- function(){var u=U('s3');u.flip();say('Snooker 3 started. Timer is running.','s3')},
- function(){var u=U('s1');u.food=(u.food||0)+20;say('Chai ₹20 added to Snooker 1.','s1')},
- function(){var u=U('s4');var a=inr(amt(u));u.flip();say(a+' collected from Snooker 4. Table is free.','s4')},
- function(){var u=U('x1');u.flip();say('Xbox 1 started. ₹3 a minute.','x1')},
- function(){var u=U('c1');u.flip();say('PC 4 stopped. '+inr(amt(u))+' waiting to be paid.','c1')},
- function(){var u=U('p2');var a=inr(amt(u));u.flip();say(a+' collected from PlayStation 2.','p2')},
- function(){units.forEach(function(u,i){u.st=snap[i].st;u.base=snap[i].base;u.food=snap[i].food});tick();say('Live from the counter')}
+ function(){play('#t_s3',function(){U('s3').flip();say('Snooker 3 started. Timer is running.','s3')})},
+ function(){play('#t_s1',function(){var u=U('s1');u.food=(u.food||0)+20;say('Chai ₹20 added to Snooker 1.','s1')})},
+ function(){var a=inr(amt(U('s4')));play('#t_s4',function(){U('s4').flip();say(a+' collected from Snooker 4.','s4')})},
+ function(){play(tabBtn('PlayStation'),function(){setTab('PlayStation');say('Filter by platform: PlayStation.')})},
+ function(){var a=inr(amt(U('p2')));play('#t_p2',function(){U('p2').flip();say(a+' collected from PlayStation 2.','p2')})},
+ function(){play(tabBtn('All'),function(){setTab('All');say('Back to the whole floor.')})},
+ function(){play('#t_x1',function(){U('x1').flip();say('Xbox 1 started. ₹3 a minute.','x1')})},
+ function(){play('#t_c1',function(){var u=U('c1');u.flip();say('PC 4 stopped. '+inr(amt(u))+' waiting to be paid.','c1')})},
+ function(){units.forEach(function(u,i){u.st=snap[i].st;u.base=snap[i].base;u.food=snap[i].food});today=0;setTab('All');cur.classList.remove('on');say('Live from the counter')}
 ];
-var reelOn=false,floorEl=$('#floor');
+var reelOn=false,feedI=0;
 setInterval(function(){
   if(RM||document.hidden||!reelOn)return;
-  if(performance.now()-userTouched<7000)return;
+  if(performance.now()-userTouched<8000)return;
   if(step!==0)return;
-  script[feedI++%script.length]();tick();
-},2600);
-new IntersectionObserver(function(en){reelOn=en[0].isIntersecting},{threshold:.35}).observe(floorEl);
+  script[feedI++%script.length]();
+},3600);
+new IntersectionObserver(function(en){reelOn=en[0].isIntersecting;if(!reelOn)cur.classList.remove('on')},{threshold:.35}).observe(floorEl);
 
 /* ---------- word reveal ---------- */
 var wp=$('#words');
