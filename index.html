@@ -423,6 +423,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   .m-hide{display:none}
   .px{width:min(var(--w,100px),76px);height:min(var(--w,100px),76px)}
   .still{top:70px}
+  .hero{justify-content:flex-start;padding-top:calc(132px + (100vw - 32px) / 2)}
   body{font-size:16px}
   .hero h1{font-size:15vw}
   .hero-row{grid-template-columns:1fr}
@@ -445,8 +446,84 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   .nav .btn{padding:10px 16px}
 }
 @media(max-height:640px) and (max-width:860px){.caps{height:190px}.cap h2{font-size:1.8rem}}
+/* screen-recording demo */
+.demo{scroll-margin-top:70px;padding-bottom:110px!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(64px,9vw,130px) var(--pad);background:radial-gradient(70% 60% at 75% 50%,rgba(255,207,61,.08),transparent 70%),var(--b950)}
+.demo h2{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.045em;line-height:.98;max-width:12em}
+.demo-steps{list-style:none;display:grid;gap:10px;margin:28px 0 30px;max-width:30em}
+.demo-steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);color:var(--dim);font-size:1.08rem;transition:background .4s,color .4s,border-color .4s,transform .4s var(--ease)}
+.demo-steps li b{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(233,242,236,.08);color:var(--ink);font:700 1rem var(--display);transition:background .4s,color .4s}
+.demo-steps li em{font-style:normal;font-weight:700;color:var(--ink)}
+.demo-steps li.on{background:rgba(255,207,61,.1);border-color:rgba(255,207,61,.55);color:var(--ink);transform:translateX(6px)}
+.demo-steps li.on b{background:var(--yellow);color:#201600}
+.demo-rec{display:grid;justify-items:center;gap:12px}
+.phone{position:relative;width:282px;padding:12px;border-radius:46px;background:linear-gradient(160deg,#2b3a34,#0d1512);box-shadow:0 50px 100px -30px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,255,255,.08)}
+.ph-notch{position:absolute;left:50%;top:20px;width:86px;height:22px;border-radius:12px;background:#050a08;transform:translateX(-50%);z-index:5}
+.ph-screen{position:relative;height:540px;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0f3d2d,#08261c);padding:52px 18px 18px;color:var(--ink)}
+.ph-rec{position:absolute;right:18px;top:16px;display:flex;align-items:center;gap:5px;font:700 .62rem var(--body);letter-spacing:.08em;color:#ff8a7a}
+.ph-rec i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:live 1.4s infinite}
+.ph-top{display:flex;justify-content:space-between;align-items:center}
+.ph-top b{font:700 1.3rem var(--display);letter-spacing:-.02em}
+.ph-state{font:700 .72rem var(--display);padding:4px 10px;border-radius:999px;background:rgba(121,215,244,.15);color:var(--chalk)}
+.ph-state.run{background:rgba(255,207,61,.16);color:var(--yellow)}
+.ph-state.pay{background:rgba(255,106,92,.16);color:var(--red)}
+.ph-clock{margin-top:26px;font:800 3rem var(--display);letter-spacing:-.04em;color:var(--chalk);line-height:1;transition:color .4s}
+.ph-screen.run .ph-clock{color:var(--yellow)}
+.ph-amt{margin-top:6px;font:700 1.5rem var(--display)}
+.ph-rate{font-size:.78rem;color:var(--dim)}
+.ph-menu{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.ph-chip{padding:8px 11px;border-radius:999px;border:1px solid var(--line);font:600 .8rem var(--display);transition:background .25s,transform .25s}
+.ph-chip.hit{background:var(--yellow);color:#201600;transform:scale(.94)}
+.ph-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:absolute;left:18px;right:18px;bottom:22px}
+.ph-btn{display:grid;place-items:center;height:52px;border-radius:16px;font:700 1.05rem var(--display);transition:transform .2s,filter .2s}
+.ph-btn.go{background:var(--yellow);color:#201600}
+.ph-btn.stop{background:rgba(255,106,92,.18);color:var(--red);border:1px solid rgba(255,106,92,.5)}
+.ph-btn.hit{transform:scale(.93);filter:brightness(1.2)}
+.ph-bill{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 22px;border-radius:26px 26px 0 0;background:#f4efe2;color:#14221c;transform:translateY(105%);transition:transform .6s var(--ease)}
+.ph-bill.on{transform:none}
+.ph-bl,.ph-tot{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(20,34,28,.2);font-size:.92rem}
+.ph-bl i{font-style:normal}
+.ph-tot{border:0;font:800 1.5rem var(--display);padding-top:12px}
+.ph-btn.paid{margin-top:12px;background:#14221c;color:#fff}
+.ph-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(8,38,28,.96);opacity:0;transition:opacity .5s}
+.ph-done.on{opacity:1}
+.ph-check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#201600;transform:scale(.4);transition:transform .6s var(--ease)}
+.ph-done.on .ph-check{transform:none}
+.ph-check svg{width:44px;height:44px}
+.ph-done b{font:800 1.8rem var(--display)}
+.ph-done small{color:var(--dim)}
+.ph-finger{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.4);z-index:6;opacity:0;transition:transform .7s var(--ease),opacity .3s;pointer-events:none}
+.ph-finger.on{opacity:1}
+.ph-finger i{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--yellow);opacity:0}
+.ph-finger.tap i{animation:tapr .6s var(--ease)}
+.ph-prog{height:4px;margin:10px 26px 2px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.ph-prog i{display:block;height:100%;width:0;background:var(--yellow)}
+.ph-sub{min-height:2.6em;max-width:300px;text-align:center;font:600 1.1rem var(--display);letter-spacing:-.01em}
+.ph-note{max-width:300px;text-align:center;font-size:.74rem;color:var(--faint)}
+@media(max-width:860px){
+  .demo{grid-template-columns:1fr;padding-top:56px}
+  .demo-copy{display:contents}
+  .demo .kicker{order:1}.demo h2{order:2}.demo-rec{order:3}.demo-steps{order:4;margin:10px 0 16px}.demo-cta{order:5;width:100%;justify-content:center}
+  .demo-steps li{font-size:1rem;padding:10px 12px}
+  .phone{width:min(282px,78vw)}
+  .ph-screen{height:min(540px,140vw)}
+}
+.rm .ph-finger{display:none}
+
+/* trust and value */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;padding:0}
+.trust li{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--dim)}
+.trust svg{flex:none;color:var(--yellow)}
+.worth{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,36px);align-items:center;margin-top:28px;padding:clamp(20px,3vw,32px);border-radius:24px;background:rgba(255,207,61,.08);border:1px solid rgba(255,207,61,.35);max-width:860px}
+.worth-big{display:grid;justify-items:center;width:120px;height:120px;place-content:center;border-radius:50%;background:var(--yellow);color:#201600}
+.worth-big b{font:800 2.4rem var(--display);letter-spacing:-.04em;line-height:1}
+.worth-big span{font:700 .9rem var(--display)}
+.worth h3{font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.03em;margin-bottom:8px}
+.worth p{color:var(--dim);max-width:38em}
+.worth small{display:block;margin-top:8px;font-size:.75rem;color:var(--faint)}
+@media(max-width:860px){.worth{grid-template-columns:1fr;justify-items:start}.worth-big{width:96px;height:96px}.worth-big b{font-size:1.9rem}.trust{flex-direction:column}}
+
 /* floor plan */
-.plan{display:block!important;position:relative;min-height:0!important;aspect-ratio:800/560;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(255,207,61,.07),transparent 60%),repeating-linear-gradient(90deg,#0b2a20 0 46px,#0a2419 46px 48px);box-shadow:inset 0 0 0 2px #14382b,inset 0 0 60px rgba(0,0,0,.55)}
+.plan{display:block!important;position:relative;min-height:0!important;aspect-ratio:800/560;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(255,207,61,.07),transparent 60%),linear-gradient(#0b2a20,#0a251b);box-shadow:inset 0 0 0 2px #14382b,inset 0 0 60px rgba(0,0,0,.55)}
 .plan .tile{--felt:#1f8a57;--l:0%;--t:0%;--w:20%;--h:20%;position:absolute;display:block;padding:0;min-height:0;background:none!important;border:0!important;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:12px}
 .plan .tile.free{--felt:#2c5754}
 .plan .tile.pay{--felt:#9a403a}
@@ -626,7 +703,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>
           Book a demo on WhatsApp
         </a>
-        <span class="hero-note">Going live soon. Demo slots are open now.</span>
+        <span class="hero-note">Going live soon. Demo slots are open now. Booking a demo is free.</span>
       </div>
     </div>
   </div>
@@ -636,6 +713,46 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 <!-- STATEMENT -->
 <section class="statement" aria-label="Why PlayLedger">
   <p id="words">Chai at 9:40. Table 4 at 10:15. A rematch nobody timed. PlayLedger keeps count of every minute, so your counter never has to.</p>
+</section>
+
+<!-- DEMO: screen recording -->
+<section class="demo" id="demo" aria-labelledby="demoH">
+  <div class="demo-copy">
+    <p class="kicker">Watch it work</p>
+    <h2 id="demoH">One game. Four taps. Bill ready.</h2>
+    <ol class="demo-steps" id="dSteps">
+      <li><b>1</b><span>Tap <em>Start</em>. The timer runs.</span></li>
+      <li><b>2</b><span>Tap <em>Chai</em>. It goes on the bill.</span></li>
+      <li><b>3</b><span>Tap <em>Stop</em>. The total is ready.</span></li>
+      <li><b>4</b><span>Tap <em>Paid</em>. Done.</span></li>
+    </ol>
+    <a class="btn btn-primary demo-cta" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a free demo on WhatsApp</a>
+  </div>
+  <div class="demo-rec">
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-screen" id="phScreen">
+        <div class="ph-rec"><i></i>REC</div>
+        <div class="ph-top"><b>Snooker 3</b><span id="phState" class="ph-state free">Free</span></div>
+        <div class="ph-clock num" id="phClock">0:00:00</div>
+        <div class="ph-amt num" id="phAmt">₹0</div>
+        <div class="ph-rate">₹4 a minute</div>
+        <div class="ph-menu"><span class="ph-chip" id="phChai">Chai ₹20</span><span class="ph-chip">Samosa ₹30</span><span class="ph-chip">Maggi ₹70</span></div>
+        <div class="ph-btns"><span class="ph-btn go" id="phStart">Start</span><span class="ph-btn stop" id="phStop">Stop</span></div>
+        <div class="ph-bill" id="phBill">
+          <div class="ph-bl"><span>Game, <i id="phMin">45</i> min</span><b class="num" id="phGame">₹180</b></div>
+          <div class="ph-bl"><span>Chai × <i id="phCq">2</i></span><b class="num" id="phFood">₹40</b></div>
+          <div class="ph-tot"><span>Total</span><b class="num" id="phTot">₹220</b></div>
+          <span class="ph-btn paid" id="phPaid">Paid</span>
+        </div>
+        <div class="ph-done" id="phDone"><div class="ph-check"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b id="phDoneT">₹220 paid</b><small>Table is free again</small></div>
+        <div class="ph-finger" id="phFinger"><i></i></div>
+      </div>
+      <div class="ph-prog"><i id="phProg"></i></div>
+    </div>
+    <p class="ph-sub" id="phSub">Tap Start. The timer runs.</p>
+    <p class="ph-note">Screen recording of a design preview with sample data. Time is sped up.</p>
+  </div>
 </section>
 
 <!-- WHAT IS IT -->
@@ -654,6 +771,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a>
       <a class="btn btn-ghost" href="#pricing">See pricing</a>
     </div>
+    <ul class="trust"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booking a demo is free</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Talk to a real person on WhatsApp</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made for Indian game centres, priced in rupees</li></ul>
   </div>
 </section>
 
@@ -797,7 +915,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     </table>
   </div>
   <p class="pnote"><strong>GST extra on all plans.</strong><span>*Proposed monthly rates.</span></p>
+  <div class="worth">
+    <div class="worth-big"><b>₹20</b><span>a day</span></div>
+    <div class="worth-txt"><h3>About the price of one chai a day.</h3><p>₹599 a month works out to about ₹20 a day. At ₹4 a minute, one forgotten half hour is ₹120. Catch five of those in a month and the plan has paid for itself.</p><small>Example using the sample rate on this page.</small></div>
+  </div>
   <div class="what-cta"><a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a></div>
+  <ul class="trust"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booking a demo is free</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Talk to a real person on WhatsApp</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made for Indian game centres, priced in rupees</li></ul>
   <div class="faq">
     <h3>Questions owners ask</h3>
     <details><summary>What is PlayLedger?</summary><p>Billing and management software for snooker clubs, gaming cafes and gaming zones. It runs timers for every table and machine and puts game time and food on one bill.</p></details>
@@ -1005,6 +1128,57 @@ setInterval(function(){
 },3600);
 new IntersectionObserver(function(en){reelOn=en[0].isIntersecting;if(!reelOn)cur.classList.remove('on')},{threshold:.35}).observe(floorEl);
 
+/* ---------- screen-recording demo (phone) ---------- */
+(function(){
+  var scr=$('#phScreen');if(!scr)return;
+  var fin=$('#phFinger'),sub=$('#phSub'),prog=$('#phProg'),stEl=$('#phState'),clk=$('#phClock'),amtEl=$('#phAmt');
+  var bill=$('#phBill'),done=$('#phDone'),chai=$('#phChai'),lis=$$('#dSteps li');
+  var LEN=14500,timers=[],raf=0,t0=0,running=false,runFrom=-1,cq=0;
+  var MIN=45;
+  function at(ms,fn){timers.push(setTimeout(fn,ms))}
+  function pos(n){var x=0,y=0;while(n&&n!==scr){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return [x,y]}
+  function point(n){var p=pos(n);fin.classList.add('on');fin.style.transform='translate('+(p[0]+n.offsetWidth*.5)+'px,'+(p[1]+n.offsetHeight*.55)+'px)'}
+  function tap(n){fin.classList.remove('tap');void fin.offsetWidth;fin.classList.add('tap');n.classList.add('hit');setTimeout(function(){n.classList.remove('hit')},260)}
+  function step(i,txt){lis.forEach(function(l,k){l.classList.toggle('on',k===i)});sub.textContent=txt}
+  function state(c,t){stEl.className='ph-state '+c;stEl.textContent=t}
+  function paintClock(m){var mm=Math.floor(m),ss=Math.floor((m-mm)*60);clk.textContent='0:'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;amtEl.textContent=inr(mm*4+cq*20)}
+  function reset(){
+    timers.forEach(clearTimeout);timers=[];runFrom=-1;cq=0;
+    scr.classList.remove('run');state('free','Free');clk.textContent='0:00:00';amtEl.textContent='₹0';
+    bill.classList.remove('on');done.classList.remove('on');fin.classList.remove('on','tap');
+    step(0,'Tap Start. The timer runs.');
+  }
+  function loop(){
+    if(!running)return;
+    var e=(performance.now()-t0)%LEN;prog.style.width=(e/LEN*100)+'%';
+    if(runFrom>=0){var k=Math.min(1,(performance.now()-runFrom)/3400);paintClock(MIN*k)}
+    raf=requestAnimationFrame(loop);
+  }
+  function play(){
+    reset();t0=performance.now();
+    var start=$('#phStart'),stop=$('#phStop'),paid=$('#phPaid');
+    at(500,function(){point(start)});
+    at(1400,function(){tap(start);scr.classList.add('run');state('run','Running');runFrom=performance.now()});
+    at(5000,function(){step(1,'Tap Chai. It goes on the bill.');point(chai)});
+    at(5900,function(){tap(chai);cq=1});
+    at(6700,function(){tap(chai);cq=2});
+    at(7600,function(){step(2,'Tap Stop. The total is ready.');point(stop)});
+    at(8500,function(){tap(stop);runFrom=-1;paintClock(MIN);state('pay','To pay');bill.classList.add('on')});
+    at(10600,function(){step(3,'Tap Paid. Done.');point(paid)});
+    at(11600,function(){tap(paid);done.classList.add('on');fin.classList.remove('on')});
+    at(LEN,function(){if(running)play()});
+  }
+  function staticView(){reset();scr.classList.add('run');paintClock(MIN);state('pay','To pay');bill.classList.add('on');step(2,'Tap Stop. The total is ready.');prog.style.width='100%'}
+  function setOn(on){
+    if(on===running)return;running=on;
+    if(on){if(reduce){running=false;staticView();return}play();raf=requestAnimationFrame(loop)}
+    else{cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
+  }
+  new IntersectionObserver(function(en){setOn(en[0].isIntersecting&&!document.hidden)},{threshold:.3}).observe(scr);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)setOn(false)});
+  if(reduce)staticView();
+})();
+
 /* ---------- word reveal ---------- */
 var wp=$('#words');
 var words=wp.textContent.trim().split(/\s+/);
@@ -1186,7 +1360,7 @@ function initHero(){
   'void main(){',
   ' vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;',
   ' float h0=fib(p);',
-  ' vec2 g=vec2(fib(p+vec2(1.,0.))-h0,fib(p+vec2(0.,1.))-h0)*1.4;',
+  ' vec2 g=vec2(fib(p+vec2(1.,0.))-h0,fib(p+vec2(0.,1.))-h0)*.3;',
   ' float rh=0.;',
   ' for(int i=0;i<6;i++){vec4 r=uRip[i];float a=uTime-r.z;',
   '  if(r.w>0.&&a>0.&&a<3.2){vec2 d=p-r.xy;float dl=length(d)+.001;float x=dl-a*190.;',
@@ -1197,7 +1371,7 @@ function initHero(){
   ' vec3 L=normalize(vec3(ld,lh));',
   ' float R=max(uSize.x,uSize.y)*.62;float lamp=exp(-dot(ld,ld)/(R*R));',
   ' float diff=max(dot(N,L),0.);',
-  ' vec3 base=mix(vec3(.025,.17,.12),vec3(.07,.34,.25),h0*.9+.1);',
+  ' vec3 base=mix(vec3(.025,.17,.12),vec3(.07,.34,.25),h0*.14+.5);',
   ' float mott=vn(p*.012+3.)*.3+.85;',
   ' vec3 col=base*mott*(.26+1.5*diff*lamp);',
   ' vec3 Hh=normalize(L+vec3(0.,0.,1.));',
@@ -1320,7 +1494,7 @@ function initHero(){
     var o={x0:rect.x0,y0:rect.y0,w:rect.x1-rect.x0,h:rect.y1-rect.y0},ok=layout();
     if(!placed||!balls.length){rack();placed=true;light.x=light.tx=W*.5;light.y=light.ty=H*.2}
     else{var nw=rect.x1-rect.x0,nh=rect.y1-rect.y0;balls.forEach(function(b){b.x=rect.x0+(b.x-o.x0)/o.w*nw;b.y=rect.y0+(b.y-o.y0)/o.h*nh;b.vx=b.vy=0});moving=false;timing=false}
-    seedDust(W<700?45:90);
+    seedDust(W<700?0:28);
     handle.hidden=!shown||!ok;
     place();
     if(!raf)draw();
@@ -1531,11 +1705,20 @@ function paintV2(){
   coin.style.transform='translate3d('+(x-32)+'px,'+(yy-32)+'px,0) scale('+(sc*flip).toFixed(3)+','+sc.toFixed(3)+') rotate('+(p*260).toFixed(1)+'deg)';
 }
 var pxTick=false;
-var mbar=$('#mbar'),bookEl=$('#book'),pricingEl=$('#pricing');
+var mbar=$('#mbar'),bookEl=$('#book'),waOn=0;
+/* hide the sticky bar while another WhatsApp button is already on screen */
+if('IntersectionObserver' in window){
+  var waIO=new IntersectionObserver(function(en){en.forEach(function(x){
+    var was=x.target._waOn===true;x.target._waOn=x.isIntersecting;
+    if(x.isIntersecting&&!was)waOn++;else if(!x.isIntersecting&&was)waOn--;
+  });paintBar()},{threshold:.5});
+  $$('[data-wa]').forEach(function(a){if(!a.closest('#mbar')&&!a.closest('#nav'))waIO.observe(a)});
+  var dRec=$('.demo-rec');if(dRec)waIO.observe(dRec);
+}
 function paintBar(){
-  var vh=innerHeight,br=bookEl.getBoundingClientRect(),pr=pricingEl.getBoundingClientRect();
-  var past=scrollY>vh*.9,atClose=br.top<vh*.6,atPrice=pr.top<vh*.5&&pr.bottom>vh*.3;
-  mbar.classList.toggle('on',past&&!atClose&&!storyOn);
+  var vh=innerHeight,br=bookEl.getBoundingClientRect();
+  var past=scrollY>vh*.9,atClose=br.top<vh*.6;
+  mbar.classList.toggle('on',past&&!atClose&&!storyOn&&waOn<=0);
 }
 function onScrollV2(){paintBar();
   var sr=story.getBoundingClientRect(),vh=innerHeight;
