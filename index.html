@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .nav.hide{transform:translateY(-110%)}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(3,21,16,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transition:opacity .4s;border-bottom:1px solid var(--line)}
 .nav.solid::before{opacity:1}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.03em}
+.logo{min-height:44px;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.03em}
 .logo svg{width:30px;height:30px}
 .nav .btn{padding:11px 20px;font-size:.95rem;background:rgba(3,21,16,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
 .nav .btn:hover{background:var(--yellow);color:#201600;border-color:var(--yellow)}
@@ -164,7 +164,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .range-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
 .range-top big{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:-.05em;color:var(--yellow);font-variant-numeric:tabular-nums;line-height:1}
 .range-top span{color:var(--dim);font-size:.92rem;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--yellow) var(--p,40%),rgba(233,242,236,.16) var(--p,40%))}
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(233,242,236,.16)}
 input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--yellow)}
@@ -184,7 +184,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .pay-row .w{font-family:var(--display);font-weight:600}
 .pay-row small{display:block;color:var(--dim);font-size:.8rem;font-weight:400;font-family:var(--body)}
 .pay-row .amt{font-family:var(--display);font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;transition:color .4s}
-.pay-row button{white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;transition:background .3s}
+.pay-row button{min-height:44px;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;transition:background .3s}
 .pay-row button:hover{background:rgba(233,242,236,.1)}
 .pay-row.paid{opacity:.45}.pay-row.paid .amt{color:var(--chalk);text-decoration:line-through}
 .pay-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -539,7 +539,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     Book a demo on WhatsApp
   </a>
   <div class="layer" aria-hidden="true">
-    <span class="px" data-d=".3" data-r="14" style="right:6%;top:14%;--w:clamp(70px,12vw,170px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
+    <span class="px m-hide" data-d=".3" data-r="14" style="right:6%;top:14%;--w:clamp(70px,12vw,170px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
     <span class="px m-hide" data-d="-.35" data-r="-12" style="right:20%;top:6%;--w:clamp(60px,8vw,110px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-tag"/></svg></span>
   </div>
   <div class="hop" id="game" aria-labelledby="gTitle">
@@ -927,10 +927,10 @@ heroCtl=(function(){
   }
   function physics(dt){
     if(!moving)return;
-    var k=Math.exp(-dt*1.3);ball.vx*=k;ball.vy*=k;
+    var k=Math.exp(-dt*.8);ball.vx*=k;ball.vy*=k;
     var sp=Math.hypot(ball.vx,ball.vy);
     if(sp<14){stopBall();return}
-    var dec=Math.min(sp,75*dt)/sp;ball.vx*=1-dec;ball.vy*=1-dec;sp=Math.hypot(ball.vx,ball.vy);
+    var dec=Math.min(sp,38*dt)/sp;ball.vx*=1-dec;ball.vy*=1-dec;sp=Math.hypot(ball.vx,ball.vy);
     ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
     var r=ball.r,hit=false;
     if(ball.x<rect.x0+r){ball.x=rect.x0+r;ball.vx=Math.abs(ball.vx)*.84;hit=true}
@@ -1118,7 +1118,7 @@ gameCtl=(function(){
     ctx.fillStyle='#04140f';ctx.fillRect(TX+7,ty+TS-h+9,4,7);ctx.fillRect(TX+w-11,ty+TS-h+9,4,7);
     ctx.fillStyle='#fff6d2';ctx.fillRect(TX+4,ty+TS-h+3,6,3);
     ctx.restore();
-    ctx.fillStyle='#e9f2ec';ctx.font='600 15px "Bricolage Grotesque",system-ui,sans-serif';ctx.textBaseline='top';
+    var fs=Math.max(15,Math.round(11*LW/(cv.clientWidth||LW)));ctx.fillStyle='#e9f2ec';ctx.font='600 '+fs+'px "Bricolage Grotesque",system-ui,sans-serif';ctx.textBaseline='top';
     ctx.fillText('Cleared '+sc,14,12);
     if(st==='playing'){ctx.fillStyle='rgba(233,242,236,.18)';ctx.fillRect(LW-154,16,140,5);ctx.fillStyle='#ffcf3d';ctx.fillRect(LW-154,16,140*(1-tm/DUR),5)}
     if(st==='idle'||st==='done'){ctx.fillStyle='rgba(233,242,236,.7)';ctx.textAlign='center';ctx.fillText(st==='done'?'Time. '+sc+' cleared':'Tap, click or press Space',LW/2,60);ctx.textAlign='left'}
