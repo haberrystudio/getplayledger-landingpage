@@ -272,16 +272,16 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .bill-total strong{display:inline-block;transform-origin:right center}
 
 /* mini game */
-.game{margin-top:clamp(40px,6vw,72px);max-width:760px;border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2vw,22px);background:rgba(3,21,16,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.game-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.game-head b{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.02em;display:block}
-.game-head .tiny{margin:2px 0 0;display:block}
-.game-btns{display:flex;gap:8px}
+.hop{margin-top:clamp(40px,6vw,72px);max-width:760px;border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2vw,22px);background:rgba(3,21,16,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hop-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hop-head b{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.02em;display:block}
+.hop-head .tiny{margin:2px 0 0;display:block}
+.hop-btns{display:flex;gap:8px}
 .g-btn{min-height:44px;padding:0 22px;border-radius:999px;background:var(--yellow);color:#201600;font:600 1rem var(--display)}
 .g-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .g-btn[hidden]{display:none}
 #gc{display:block;width:100%;height:auto;aspect-ratio:4/1;border-radius:18px;background:#062319;touch-action:pan-y;cursor:pointer}
-.rm .game,.rm .coin,.rm .landed-chip{display:none}
+.rm .hop,.rm .coin,.rm .landed-chip{display:none}
 .rm .ball-handle,.rm .ball-hint,.rm .still{display:none}
 
 /* mobile */
@@ -433,8 +433,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <div class="lamp" aria-hidden="true"></div>
     <div class="layer back" aria-hidden="true">
       <span class="px spx" data-d="-.5" data-r="-14" style="left:36%;top:8%;--w:78px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-token"/></svg></span>
-      <span class="px spx" data-d=".35" data-r="18" style="right:3%;top:70%;--w:96px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
-      <span class="px spx m-hide" data-d="-.9" data-r="-24" style="left:3%;top:14%;--w:120px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chalk"/></svg></span>
+      <span class="px spx m-hide" data-d=".35" data-r="18" style="right:3%;top:70%;--w:96px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
+      <span class="px spx m-hide" data-d="-.4" data-r="-24" style="left:2%;top:4%;--w:110px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chalk"/></svg></span>
     </div>
     <div class="story-grid">
       <div class="caps" id="caps">
@@ -466,7 +466,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       </div>
     </div>
     <div class="layer front" aria-hidden="true">
-      <span class="px spx" data-d="1.1" data-r="8" style="left:36%;bottom:5%;--w:110px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chai"/></svg></span>
+      <span class="px spx m-hide" data-d="1.1" data-r="8" style="left:calc(36% - 78px);bottom:6%;--w:100px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chai"/></svg></span>
       <span class="px spx m-hide" data-d="-1.3" data-r="-10" style="right:2%;top:12%;--w:104px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-tag"/></svg></span>
     </div>
     <div class="coin" id="coin" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120"><use href="#i-coin"/></svg></div>
@@ -542,10 +542,10 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <span class="px" data-d=".3" data-r="14" style="right:6%;top:14%;--w:clamp(70px,12vw,170px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
     <span class="px m-hide" data-d="-.35" data-r="-12" style="right:20%;top:6%;--w:clamp(60px,8vw,110px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-tag"/></svg></span>
   </div>
-  <div class="game" id="game" aria-labelledby="gTitle">
-    <div class="game-head">
+  <div class="hop" id="game" aria-labelledby="gTitle">
+    <div class="hop-head">
       <div><b id="gTitle">Quiet moment at the counter?</b><span class="tiny" id="gMsg">Hop the cushions for 20 seconds. Tap, click or press Space to hop.</span></div>
-      <div class="game-btns"><button class="g-btn" id="gPlay" type="button">Play</button><button class="g-btn ghost" id="gSkip" type="button" hidden>Skip</button></div>
+      <div class="hop-btns"><button class="g-btn" id="gPlay" type="button">Play</button><button class="g-btn ghost" id="gSkip" type="button" hidden>Skip</button></div>
     </div>
     <canvas id="gc" width="640" height="160" role="img" aria-label="Small arcade game. A yellow token hops over green cushions."></canvas>
   </div>
@@ -1046,7 +1046,7 @@ function measureV2(){
   var T={x:t.x+bt.offsetWidth/2,y:t.y+bt.offsetHeight/2};
   cpts=[[.04,pin.offsetWidth*.5,-60],[.26,a.x+sw*.84,a.y+sh*.05],[.52,a.x+sw*.16,a.y+sh*.06],[.74,T.x,T.y]];
   cpts.arc=sh*.14;
-  landChip.style.left=(T.x-62)+'px';landChip.style.top=(T.y-bt.offsetHeight-34)+'px';
+  landChip.style.left=(T.x-bt.offsetWidth/2-landChip.offsetWidth-14)+'px';landChip.style.top=(T.y-landChip.offsetHeight/2)+'px';
   paintV2();
 }
 function ease(t){return t*t*(3-2*t)}
