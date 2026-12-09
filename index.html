@@ -265,7 +265,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .tchip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:600 .85rem var(--display);color:#201600;background:var(--yellow);padding:3px 10px;border-radius:999px;opacity:0;transition:opacity .5s;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .tchip.on{opacity:1}
 .aim{position:absolute;left:0;top:0;height:0;z-index:3;pointer-events:none;transform-origin:0 50%;opacity:0;border-top:4px dotted rgba(255,244,205,.85)}
-.aim.on{opacity:1}
+.aim.on{opacity:.8}
+.cue{position:absolute;left:0;top:0;width:260px;height:6px;z-index:3;pointer-events:none;transform-origin:0 50%;opacity:0;border-radius:3px;background:linear-gradient(90deg,#79d7f4 0 3%,#f3e7c9 3% 62%,#5a3317 62%);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.cue.on{opacity:1}
 .still{position:absolute;left:var(--pad);top:76px;z-index:4;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(3,21,16,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 .85rem var(--body);color:var(--ink);transition:background .3s}
 .still:hover,.still[aria-pressed="true"]{background:rgba(233,242,236,.16)}
 .hero{touch-action:pan-y}
@@ -300,7 +302,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .g-btn[hidden]{display:none}
 #gc{display:block;width:100%;height:auto;aspect-ratio:4/1;border-radius:18px;background:#062319;touch-action:pan-y;cursor:pointer}
 .rm .hop,.rm .coin,.rm .landed-chip{display:none}
-.rm .ball-handle,.rm .ball-hint,.rm .still{display:none}
+.rm .cue,.rm .ball-handle,.rm .ball-hint,.rm .still{display:none}
 
 /* mobile */
 @media(max-width:860px){
@@ -419,10 +421,11 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <div class="lamp" aria-hidden="true"></div>
   <canvas class="scene" id="scene" aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
+  <div class="cue" id="cue" aria-hidden="true"></div>
   <div class="aim" id="aim" aria-hidden="true"></div>
   <div class="tchip num" id="tchip" aria-hidden="true">0:00</div>
-  <div class="ball-hint" id="ballHint" aria-hidden="true">Flick the ball</div>
-  <button class="ball-handle" id="ballHandle" type="button" aria-label="Cue ball. Drag back and let go to flick it, or press Enter. Arrow keys flick in a direction." hidden></button>
+  <div class="ball-hint" id="ballHint" aria-hidden="true">Pull back, let go</div>
+  <button class="ball-handle" id="ballHandle" type="button" aria-label="Cue ball on the pool table. Drag back and let go to take a shot, or press Enter. Arrow keys shoot in a direction." hidden></button>
   <button class="still" id="still" type="button" aria-pressed="false" hidden>Hold the scene still</button>
   <div class="hero-in">
     <h1 id="h1"><span class="ln"><span>Every minute</span></span><span class="ln"><span>on the floor</span></span><span class="ln"><span>is on the bill.</span></span></h1>
@@ -837,7 +840,7 @@ var heroCtl={sync:function(){}},gameCtl={end:function(){}};
 /* ---------- hero scene: raw WebGL, two small shaders ---------- */
 function initHero(){
   var api={sync:function(){}};
-  var hero=$('#hero'),cv=$('#scene'),handle=$('#ballHandle'),hint=$('#ballHint'),tchip=$('#tchip'),aim=$('#aim'),stillBtn=$('#still'),h1el=$('#h1'),heroIn=$('.hero-in'),ctaEl=$('.hero-cta');
+  var hero=$('#hero'),cv=$('#scene'),handle=$('#ballHandle'),hint=$('#ballHint'),tchip=$('#tchip'),aim=$('#aim'),cueEl=$('#cue'),stillBtn=$('#still'),h1el=$('#h1'),heroIn=$('.hero-in'),ctaEl=$('.hero-cta');
   if(RM)return api;
   var gl=null;
   try{gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
@@ -846,11 +849,14 @@ function initHero(){
   var VSA='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FSA=[
   '#ifdef GL_FRAGMENT_PRECISION_HIGH','precision highp float;','#else','precision mediump float;','#endif',
-  'uniform vec2 uSize,uLight,uBall,uRoll;uniform float uDpr,uTime,uBallR;uniform vec4 uRect;uniform vec4 uRip[6];',
+  'uniform vec2 uSize,uLight,uRoll,uPk[6];uniform float uDpr,uTime,uBallR,uPR,uCW,uWW;uniform vec4 uRect;uniform vec4 uRip[6];uniform vec4 uBalls[16];',
   'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}',
   'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}',
   'float fib(vec2 p){return .5*vn(p*.9)+.4*vn(p*vec2(.3,1.5)+7.3)+.3*vn(p*vec2(1.7,.25)+3.1);}',
   'float box(vec2 p,vec2 c,vec2 hs,float r){vec2 q=abs(p-c)-hs+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}',
+  'vec3 bcol(float id){float k=id>8.5?id-8.:id;',
+  ' if(k<1.5)return vec3(.98,.78,.1);if(k<2.5)return vec3(.1,.28,.85);if(k<3.5)return vec3(.9,.15,.12);if(k<4.5)return vec3(.4,.15,.6);',
+  ' if(k<5.5)return vec3(.95,.45,.1);if(k<6.5)return vec3(.05,.5,.25);if(k<7.5)return vec3(.5,.1,.1);return vec3(.04);}',
   'void main(){',
   ' vec2 p=vec2(gl_FragCoord.x,uSize.y*uDpr-gl_FragCoord.y)/uDpr;',
   ' float h0=fib(p);',
@@ -872,23 +878,48 @@ function initHero(){
   ' col+=vec3(1.,.93,.7)*pow(max(dot(N,Hh),0.),38.)*.2*lamp;',
   ' col+=vec3(1.,.95,.75)*.09*lamp*lamp+vec3(.5,.9,.8)*rh*.04;',
   ' vec2 c=(uRect.xy+uRect.zw)*.5,hs=(uRect.zw-uRect.xy)*.5;',
-  ' float sd=box(p,c,hs,14.);',
-  ' float bx=uRect.x+(uRect.z-uRect.x)*.22;',
-  ' col=mix(col,vec3(.85,.95,.92)*(.4+.6*lamp),smoothstep(1.2,0.,abs(p.x-bx))*step(sd,-2.)*.2);',
-  ' col*=1.-.4*smoothstep(-14.,0.,sd)*step(sd,0.);',
-  ' float band=smoothstep(0.,1.2,sd)*(1.-smoothstep(13.,15.,sd));',
-  ' col=mix(col,vec3(.05,.3,.22)*(.5+1.3*lamp)*(.8+.4*h0),band);',
-  ' col+=vec3(.7,1.,.9)*smoothstep(2.5,0.,abs(sd-1.))*.16*(.4+lamp);',
-  ' col*=mix(1.,.72,smoothstep(12.,16.,sd)*exp(-max(sd-16.,0.)/12.));',
-  ' vec2 bd=p-uBall;float b=length(bd);',
-  ' vec2 sl=normalize(uBall-uLight+.001);',
-  ' col*=1.-.55*smoothstep(uBallR*1.45,uBallR*.3,length(p-uBall-sl*uBallR*.55))*(.5+.5*lamp);',
-  ' if(b<uBallR+1.){vec2 q=bd/uBallR;float z=sqrt(max(1.-dot(q,q),0.));vec3 n=vec3(q,z);',
-  '  vec3 Lb=normalize(vec3(ld,lh*.5));float df=max(dot(n,Lb),0.);',
-  '  vec3 pc=vec3(sin(uRoll.x)*cos(uRoll.y),sin(uRoll.y),cos(uRoll.x)*cos(uRoll.y));',
-  '  vec3 bc=mix(vec3(.95,.96,.9),vec3(.47,.84,.96),smoothstep(.92,.95,dot(n,pc)));',
-  '  vec3 bcol=bc*(.3+.85*df)+vec3(1.)*pow(max(dot(n,normalize(Lb+vec3(0.,0.,1.))),0.),40.)*.7;',
-  '  col=mix(col,bcol,smoothstep(uBallR+1.,uBallR-.5,b));}',
+  ' float sd=box(p,c,hs,4.);',
+  ' float so=sd-uCW-uWW;',
+  ' float bx=uRect.x+(uRect.z-uRect.x)*.25;',
+  ' col=mix(col,vec3(.85,.95,.92)*(.4+.6*lamp),smoothstep(1.,0.,abs(p.x-bx))*step(sd,-2.)*.16);',
+  ' col*=1.-.4*smoothstep(-12.,0.,sd)*step(sd,0.);',
+  ' float cb=smoothstep(0.,1.2,sd)*(1.-smoothstep(uCW-1.5,uCW,sd));',
+  ' col=mix(col,vec3(.05,.3,.22)*(.5+1.3*lamp)*(.85+.3*h0),cb);',
+  ' col+=vec3(.7,1.,.9)*smoothstep(2.2,0.,abs(sd-1.))*.14*(.4+lamp);',
+  ' float wb=smoothstep(uCW-.5,uCW+.5,sd)*(1.-smoothstep(uCW+uWW-.8,uCW+uWW,sd));',
+  ' vec2 aa=abs(p-c)/hs;float tb=step(aa.x,aa.y);',
+  ' vec2 gc=mix(vec2(p.x*.7,p.y*.02),vec2(p.x*.02,p.y*.7),tb);',
+  ' float gr=vn(gc)*.6+vn(gc*3.1+4.)*.4;',
+  ' vec3 wood=mix(vec3(.24,.11,.05),vec3(.5,.26,.12),gr);',
+  ' float tt=clamp((sd-uCW)/uWW,0.,1.);',
+  ' wood*=(.8+.45*sin(tt*3.14))*(1.-.5*smoothstep(.86,1.,tt))*(.38+1.3*lamp);',
+  ' wood+=vec3(1.,.8,.5)*.08*lamp*smoothstep(.3,.5,tt)*(1.-smoothstep(.5,.7,tt));',
+  ' col=mix(col,wood,wb);',
+  ' vec2 dp=abs(p-c)-hs;float mid=uCW+uWW*.5;',
+  ' vec2 qq=(p-uRect.xy)/(uRect.zw-uRect.xy);',
+  ' float fx=qq.x*8.,fy=qq.y*4.;',
+  ' float dtb=length(vec2(min(fract(fx),1.-fract(fx))*(hs.x*.25),dp.y-mid))*step(.4,fx)*step(fx,7.6)*(1.-step(abs(fx-4.),.6))*step(dp.x,0.)+(1.-step(.4,fx)*step(fx,7.6)*(1.-step(abs(fx-4.),.6))*step(dp.x,0.))*99.;',
+  ' float dlr=length(vec2(dp.x-mid,min(fract(fy),1.-fract(fy))*(hs.y*.5)))*step(.4,fy)*step(fy,3.6)*step(dp.y,0.)+(1.-step(.4,fy)*step(fy,3.6)*step(dp.y,0.))*99.;',
+  ' float dia=smoothstep(2.6,1.4,min(dtb,dlr))*wb;',
+  ' col=mix(col,vec3(.93,.88,.72)*(.6+.6*lamp),dia);',
+  ' col*=mix(1.,.4,smoothstep(-.5,1.5,so));',
+  ' col*=1.-.4*exp(-max(so,0.)/16.)*smoothstep(-.5,.5,so);',
+  ' for(int i=0;i<6;i++){float d=length(p-uPk[i]);',
+  '  vec3 inner=vec3(.008)+vec3(.05,.04,.03)*smoothstep(0.,uPR,d);',
+  '  col=mix(col,inner,smoothstep(uPR,uPR-1.2,d));',
+  '  col=mix(col,vec3(.55,.42,.2)*(.5+lamp),smoothstep(2.2,0.,abs(d-uPR-1.2))*.85);}',
+  ' for(int i=0;i<16;i++){vec4 b=uBalls[i];if(b.z>0.){float r0=uBallR*b.z;',
+  '  vec2 sl=normalize(b.xy-uLight+.001);',
+  '  col*=1.-.55*smoothstep(r0*1.45,r0*.3,length(p-b.xy-sl*r0*.55))*(.5+.5*lamp)*step(sd,2.);}}',
+  ' for(int i=0;i<16;i++){vec4 b=uBalls[i];',
+  '  if(b.z>0.){float r0=uBallR*b.z;vec2 bd=p-b.xy;float bl=length(bd);',
+  '   if(bl<r0+1.){vec2 q=bd/r0;float z=sqrt(max(1.-dot(q,q),0.));vec3 n=vec3(q,z);',
+  '    vec3 Lb=normalize(vec3(ld,lh*.5));float df=max(dot(n,Lb),0.);vec3 bc;',
+  '    if(b.w<.5){vec3 pc=vec3(sin(uRoll.x)*cos(uRoll.y),sin(uRoll.y),cos(uRoll.x)*cos(uRoll.y));bc=mix(vec3(.95,.96,.9),vec3(.47,.84,.96),smoothstep(.92,.95,dot(n,pc)));}',
+  '    else{bc=bcol(b.w);if(b.w>8.5)bc=mix(vec3(.96),bc,step(abs(n.y),.5));',
+  '     bc=mix(bc,vec3(.96),smoothstep(.15,.13,dot(n.xy,n.xy))*step(.5,n.z));}',
+  '    vec3 bcl=bc*(.3+.85*df)+vec3(1.)*pow(max(dot(n,normalize(Lb+vec3(0.,0.,1.))),0.),40.)*.7;',
+  '    col=mix(col,bcl,smoothstep(r0+1.,r0-.5,bl));}}}',
   ' gl_FragColor=vec4(col,1.);}'].join('\n');
   var VSB=[
   'attribute vec3 aS;uniform vec2 uSize,uLight,uMouse;uniform float uTime,uDpr;varying float vA;',
@@ -909,7 +940,6 @@ function initHero(){
     gl.bindAttribLocation(p,0,attr);gl.linkProgram(p);return p;
   }
   var pA=mk(VSA,FSA,'a'),pB=mk(VSB,FSB,'aS');
-  /* compile off the main thread where the browser supports it, then start */
   var pe=gl.getExtension('KHR_parallel_shader_compile');
   function waitCompile(){
     if(pe&&!(gl.getProgramParameter(pA,pe.COMPLETION_STATUS_KHR)&&gl.getProgramParameter(pB,pe.COMPLETION_STATUS_KHR))){requestAnimationFrame(waitCompile);return}
@@ -918,7 +948,7 @@ function initHero(){
   }
   function finish(){
   function U(p,n){return gl.getUniformLocation(p,n)}
-  var uA={size:U(pA,'uSize'),dpr:U(pA,'uDpr'),time:U(pA,'uTime'),light:U(pA,'uLight'),ball:U(pA,'uBall'),r:U(pA,'uBallR'),roll:U(pA,'uRoll'),rect:U(pA,'uRect'),rip:U(pA,'uRip')};
+  var uA={size:U(pA,'uSize'),dpr:U(pA,'uDpr'),time:U(pA,'uTime'),light:U(pA,'uLight'),r:U(pA,'uBallR'),roll:U(pA,'uRoll'),rect:U(pA,'uRect'),rip:U(pA,'uRip'),balls:U(pA,'uBalls'),pk:U(pA,'uPk'),pr:U(pA,'uPR'),cw:U(pA,'uCW'),ww:U(pA,'uWW')};
   var uB={size:U(pB,'uSize'),dpr:U(pB,'uDpr'),time:U(pB,'uTime'),light:U(pB,'uLight'),mouse:U(pB,'uMouse')};
   var quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var dust=gl.createBuffer(),dustN=0;
@@ -926,64 +956,118 @@ function initHero(){
 
   /* state */
   var W=0,H=0,dpr=1,quality=1,half=false,skip=0,ema=.016,nf=0,T=0,still=false,visible=true,docVis=!document.hidden,raf=0,last=0,shown=false;
-  var rect={x0:16,y0:128,x1:300,y1:260},enabled=true;
-  var ball={x:200,y:190,vx:0,vy:0,r:16},moving=false,timing=false,t0=0,tStop=0,placed=false,flicked=false;
+  var rect={x0:0,y0:0,x1:1,y1:1},tbl={cw:13,ww:30,pr:21},BR=14,ROWS=5,enabled=true,placed=false;
+  var balls=[],ball=null,pkArr=new Float32Array(12),ballArr=new Float32Array(64);
+  var moving=false,timing=false,t0=0,flicked=false,rerackAt=0,cueAt=0;
   var light={x:0,y:0,tx:0,ty:0},mouse={x:-999,y:-999},lastMove=-10,lastRip=-1,lastRX=-999,lastRY=-999,lastWake=0;
   var rip=new Float32Array(24),ripI=0;
   function addRip(x,y,a){var o=ripI*4;rip[o]=x;rip[o+1]=y;rip[o+2]=T;rip[o+3]=a;ripI=(ripI+1)%6}
 
+  function mkBall(x,y,id){return {x:x,y:y,vx:0,vy:0,id:id,sc:1,sink:0,pk:-1}}
+  function rack(){
+    var cy=(rect.y0+rect.y1)/2,rw=rect.x1-rect.x0,d=BR*2.004,row=d*.8660254,fx=rect.x0+rw*.66;
+    var order=[1,9,2,10,8,3,11,4,12,5,13,6,14,7,15],n=0;
+    balls=[mkBall(rect.x0+rw*.24,cy,0)];
+    for(var r=0;r<ROWS;r++)for(var k=0;k<=r;k++)balls.push(mkBall(fx+r*row,cy+(k-r/2)*d,order[n++]));
+    ball=balls[0];moving=false;timing=false;rerackAt=0;cueAt=0;
+  }
+  function layout(){
+    var top=h1el.offsetTop+heroIn.offsetTop,ox,oy,ow,oh,aw,ah,asp;
+    if(W>=900){var ax=Math.round(W*.54),ay=124;aw=W-16-ax;ah=ctaEl.offsetTop+heroIn.offsetTop-22-ay;asp=1.8;ow=Math.min(aw,ah*asp);oh=ow/asp;ox=ax+(aw-ow)/2;oy=ay+(ah-oh)/2;ROWS=5}
+    else{var bx=16,by=116;aw=W-32;ah=top-10-by;asp=2;ow=Math.min(aw,ah*asp);oh=ow/asp;ox=bx+(aw-ow)/2;oy=by+(ah-oh)/2;ROWS=4}
+    var u=Math.max(.45,Math.min(1,oh/330));
+    tbl.ww=Math.max(11,30*u);tbl.cw=Math.max(6,13*u);
+    var ins=tbl.ww+tbl.cw;
+    rect.x0=ox+ins;rect.y0=oy+ins;rect.x1=ox+ow-ins;rect.y1=oy+oh-ins;
+    BR=Math.max(6,Math.min(16,(rect.y1-rect.y0)/(ROWS*2+3.6)));
+    tbl.pr=Math.max(21*u,BR*1.55);
+    var pr=tbl.pr,cx=(rect.x0+rect.x1)/2,o=pr*.28,s=pr*.45,p=[[rect.x0-o,rect.y0-o],[rect.x1+o,rect.y0-o],[rect.x0-o,rect.y1+o],[rect.x1+o,rect.y1+o],[cx,rect.y0-s],[cx,rect.y1+s]];
+    for(var i=0;i<6;i++){pkArr[i*2]=p[i][0];pkArr[i*2+1]=p[i][1]}
+    enabled=!still&&oh>=120;
+    return oh>=120;
+  }
   function resize(){
     var r=hero.getBoundingClientRect();W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
     dpr=Math.min(window.devicePixelRatio||1,2)*quality;
-    var area=W*H*dpr*dpr;if(area>.8e6)dpr=Math.sqrt(.8e6/(W*H));dpr=Math.max(.5,dpr);
+    if(W*H*dpr*dpr>.8e6)dpr=Math.sqrt(.8e6/(W*H));dpr=Math.max(.5,dpr);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
-    var top=h1el.offsetTop+heroIn.offsetTop,room;
-    rect.y0=130;rect.x1=W-16;
-    if(W>=900){rect.x0=Math.round(W*.54);rect.y1=Math.max(rect.y0+110,ctaEl.offsetTop+heroIn.offsetTop-22);room=rect.y1-rect.y0}
-    else{rect.x0=16;rect.y1=Math.max(rect.y0+110,top-16);room=top-16-rect.y0}
-    enabled=!still&&room>=110;
-    ball.r=W<600?13:16;
-    if(!placed){ball.x=rect.x0+(rect.x1-rect.x0)*.72;ball.y=(rect.y0+rect.y1)/2;placed=true;light.x=light.tx=W*.5;light.y=light.ty=H*.2}
-    ball.x=Math.min(rect.x1-ball.r,Math.max(rect.x0+ball.r,ball.x));ball.y=Math.min(rect.y1-ball.r,Math.max(rect.y0+ball.r,ball.y));
+    var o={x0:rect.x0,y0:rect.y0,w:rect.x1-rect.x0,h:rect.y1-rect.y0},ok=layout();
+    if(!placed||!balls.length){rack();placed=true;light.x=light.tx=W*.5;light.y=light.ty=H*.2}
+    else{var nw=rect.x1-rect.x0,nh=rect.y1-rect.y0;balls.forEach(function(b){b.x=rect.x0+(b.x-o.x0)/o.w*nw;b.y=rect.y0+(b.y-o.y0)/o.h*nh;b.vx=b.vy=0});moving=false;timing=false}
     seedDust(W<700?45:90);
-    handle.hidden=!shown||room<110;
+    handle.hidden=!shown||!ok;
     place();
     if(!raf)draw();
   }
   function place(){
     handle.style.transform='translate3d('+(ball.x-28)+'px,'+(ball.y-28)+'px,0)';
-    hint.style.left=ball.x+'px';hint.style.top=(ball.y-ball.r-42)+'px';
-    tchip.style.transform='translate3d('+(ball.x+ball.r+8)+'px,'+(ball.y-ball.r-30)+'px,0)';
+    hint.style.left=ball.x+'px';hint.style.top=(ball.y-BR-42)+'px';
+    tchip.style.transform='translate3d('+(ball.x+BR+8)+'px,'+(ball.y-BR-30)+'px,0)';
   }
   function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60)}
-  function stopBall(){moving=false;ball.vx=ball.vy=0;if(timing){timing=false;tchip.textContent=fmtT(T-t0);setTimeout(function(){if(!timing)tchip.classList.remove('on')},2800)}}
+  function stopAll(){
+    moving=false;
+    if(timing){timing=false;tchip.textContent=fmtT(T-t0);setTimeout(function(){if(!timing)tchip.classList.remove('on')},2800)}
+    if(!balls.some(function(b){return b.id>0&&b.sc>0}))rerackAt=T+1.3;
+  }
   function shoot(vx,vy){
+    if(ball.sc<1)return;
     ball.vx=vx;ball.vy=vy;moving=true;timing=true;t0=T;tchip.textContent='0:00';tchip.classList.add('on');
     if(!flicked){flicked=true;hint.classList.remove('on')}
     sync();
   }
+  function sub(h){
+    var kf=Math.exp(-h*.9),dec=28*h,i,j,k,b,a,sp,pr=tbl.pr,e=.8;
+    for(i=0;i<balls.length;i++){
+      b=balls[i];if(b.sc<=0)continue;
+      if(b.sink>0){var px=pkArr[b.pk*2],py=pkArr[b.pk*2+1];b.sink+=h*3;b.x+=(px-b.x)*Math.min(1,h*10);b.y+=(py-b.y)*Math.min(1,h*10);b.sc=Math.max(0,1-b.sink);if(b.sc<=0&&b.id===0)cueAt=T+.8;continue}
+      sp=Math.hypot(b.vx,b.vy);
+      if(sp>0){b.vx*=kf;b.vy*=kf;sp=Math.hypot(b.vx,b.vy);var d2=Math.min(sp,dec);if(sp-d2<6){b.vx=b.vy=0}else{b.vx*=(sp-d2)/sp;b.vy*=(sp-d2)/sp}}
+      b.x+=b.vx*h;b.y+=b.vy*h;
+      for(k=0;k<6;k++){if(Math.hypot(b.x-pkArr[k*2],b.y-pkArr[k*2+1])<pr+BR*.7){b.sink=.001;b.pk=k;b.vx=b.vy=0;addRip(pkArr[k*2],pkArr[k*2+1],.5);break}}
+      if(b.sink>0)continue;
+      var hit=false;
+      if(b.x<rect.x0+BR){b.x=rect.x0+BR;b.vx=Math.abs(b.vx)*e;hit=true}
+      if(b.x>rect.x1-BR){b.x=rect.x1-BR;b.vx=-Math.abs(b.vx)*e;hit=true}
+      if(b.y<rect.y0+BR){b.y=rect.y0+BR;b.vy=Math.abs(b.vy)*e;hit=true}
+      if(b.y>rect.y1-BR){b.y=rect.y1-BR;b.vy=-Math.abs(b.vy)*e;hit=true}
+      if(hit&&Math.hypot(b.vx,b.vy)>80)addRip(b.x,b.y,.4);
+    }
+    for(i=0;i<balls.length;i++){a=balls[i];if(a.sc<=0||a.sink>0)continue;
+      for(j=i+1;j<balls.length;j++){b=balls[j];if(b.sc<=0||b.sink>0)continue;
+        var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=BR*2;
+        if(d<m&&d>.0001){var nx=dx/d,ny=dy/d,ov=(m-d)/2;a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;
+          var rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+          if(rv<0){var im=-(1+.96)*rv/2;a.vx-=im*nx;a.vy-=im*ny;b.vx+=im*nx;b.vy+=im*ny;if(-rv>90&&T-lastWake>.05){lastWake=T;addRip((a.x+b.x)/2,(a.y+b.y)/2,Math.min(.7,-rv/700))}}
+        }
+      }
+    }
+  }
   function physics(dt){
+    if(cueAt&&T>=cueAt){
+      var x=rect.x0+(rect.x1-rect.x0)*.24,y=(rect.y0+rect.y1)/2,tries=0;
+      while(tries++<30&&balls.some(function(b){return b!==ball&&b.sc>0&&Math.hypot(b.x-x,b.y-y)<BR*2.1}))x-=BR*2.2;
+      x=Math.max(rect.x0+BR,x);ball.x=x;ball.y=y;ball.vx=ball.vy=0;ball.sc=1;ball.sink=0;cueAt=0;place();
+    }
+    if(rerackAt&&T>=rerackAt){rack();place()}
     if(!moving)return;
-    var k=Math.exp(-dt*.8);ball.vx*=k;ball.vy*=k;
-    var sp=Math.hypot(ball.vx,ball.vy);
-    if(sp<14){stopBall();return}
-    var dec=Math.min(sp,38*dt)/sp;ball.vx*=1-dec;ball.vy*=1-dec;sp=Math.hypot(ball.vx,ball.vy);
-    ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
-    var r=ball.r,hit=false;
-    if(ball.x<rect.x0+r){ball.x=rect.x0+r;ball.vx=Math.abs(ball.vx)*.84;hit=true}
-    if(ball.x>rect.x1-r){ball.x=rect.x1-r;ball.vx=-Math.abs(ball.vx)*.84;hit=true}
-    if(ball.y<rect.y0+r){ball.y=rect.y0+r;ball.vy=Math.abs(ball.vy)*.84;hit=true}
-    if(ball.y>rect.y1-r){ball.y=rect.y1-r;ball.vy=-Math.abs(ball.vy)*.84;hit=true}
-    if(hit&&sp>60)addRip(ball.x,ball.y,.5);
-    else if(sp>140&&T-lastWake>.11){lastWake=T;addRip(ball.x,ball.y,.3)}
+    var mx=0;balls.forEach(function(b){mx=Math.max(mx,Math.hypot(b.vx,b.vy))});
+    var n=Math.max(1,Math.ceil(mx*dt/(BR*.6))),h=dt/n;
+    for(var s=0;s<n;s++)sub(h);
+    var mv=false;balls.forEach(function(b){if(b.sc>0&&(b.sink>0||b.vx||b.vy))mv=true});
+    if(!mv)stopAll();
+    if(ball.sc>0&&Math.hypot(ball.vx,ball.vy)>140&&T-lastWake>.11){lastWake=T;addRip(ball.x,ball.y,.3)}
     place();
-    if(timing){var s=fmtT(T-t0);if(tchip.textContent!==s)tchip.textContent=s}
+    if(timing){var s2=fmtT(T-t0);if(tchip.textContent!==s2)tchip.textContent=s2}
   }
   function draw(){
     gl.disable(gl.BLEND);gl.useProgram(pA);
     gl.uniform2f(uA.size,W,H);gl.uniform1f(uA.dpr,dpr);gl.uniform1f(uA.time,T);
-    gl.uniform2f(uA.light,light.x,light.y);gl.uniform2f(uA.ball,ball.x,ball.y);gl.uniform1f(uA.r,ball.r);
-    gl.uniform2f(uA.roll,ball.x/ball.r,ball.y/ball.r);gl.uniform4f(uA.rect,rect.x0,rect.y0,rect.x1,rect.y1);gl.uniform4fv(uA.rip,rip);
+    gl.uniform2f(uA.light,light.x,light.y);gl.uniform1f(uA.r,BR);
+    gl.uniform2f(uA.roll,ball.x/BR,ball.y/BR);gl.uniform4f(uA.rect,rect.x0,rect.y0,rect.x1,rect.y1);gl.uniform4fv(uA.rip,rip);
+    gl.uniform1f(uA.pr,tbl.pr);gl.uniform1f(uA.cw,tbl.cw);gl.uniform1f(uA.ww,tbl.ww);gl.uniform2fv(uA.pk,pkArr);
+    for(var i=0;i<16;i++){var b=balls[i];if(b){ballArr[i*4]=b.x;ballArr[i*4+1]=b.y;ballArr[i*4+2]=b.sc;ballArr[i*4+3]=b.id}else{ballArr[i*4+2]=0}}
+    gl.uniform4fv(uA.balls,ballArr);
     gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     gl.drawArrays(gl.TRIANGLES,0,3);
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(pB);
@@ -996,7 +1080,6 @@ function initHero(){
     raf=0;if(!want())return;
     if(half&&(++skip&1)){raf=requestAnimationFrame(frame);return}
     var dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
-    /* adaptive quality: slow devices get a lower render scale */
     ema+=(Math.min(dt,.1)-ema)*.08;if(++nf%40===0&&ema>.034){if(quality>.5){quality*=.78;ema=.016;resize()}else if(!half){half=true;ema=.016}}
     if(T-lastMove>2.6){light.tx=W*(.5+.2*Math.sin(T*.33));light.ty=H*(.2+.06*Math.cos(T*.27))}
     var k=1-Math.exp(-dt*5);light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
@@ -1010,7 +1093,6 @@ function initHero(){
   }
   api.sync=function(){if(RM){hero.classList.remove('gl');handle.hidden=true;stillBtn.hidden=true}sync()};
 
-  /* pointer: light + cloth ripples (never blocks scroll: listeners are passive on window) */
   window.addEventListener('pointermove',function(e){
     if(!want())return;var r=hero.getBoundingClientRect();
     if(e.clientY<r.top||e.clientY>r.bottom)return;
@@ -1024,47 +1106,47 @@ function initHero(){
     var x=e.clientX-r.left,y=e.clientY-r.top;light.tx=x;light.ty=y;mouse.x=x;mouse.y=y;lastMove=T;addRip(x,y,.7);
   },{passive:true});
 
-  /* flick: drag back from the ball and let go */
+  /* take a shot: drag back from the cue ball, let go */
   var drag=null;
   function aimTo(e){
     var r=hero.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
-    var dx=ball.x-px,dy=ball.y-py,L=Math.min(Math.hypot(dx,dy),170);
+    var dx=ball.x-px,dy=ball.y-py,L=Math.min(Math.hypot(dx,dy),170),m=Math.hypot(dx,dy)||1,ux=dx/m,uy=dy/m,ang=Math.atan2(dy,dx);
     drag.dx=dx;drag.dy=dy;drag.L=L;
-    aim.style.width=(L*1.05)+'px';
-    aim.style.transform='translate3d('+ball.x+'px,'+ball.y+'px,0) rotate('+Math.atan2(dy,dx)+'rad)';
-    aim.classList.toggle('on',L>12);
+    aim.style.width=(L*1.6)+'px';
+    aim.style.transform='translate3d('+(ball.x+ux*(BR+3))+'px,'+(ball.y+uy*(BR+3))+'px,0) rotate('+ang+'rad)';
+    var back=BR+5+L*.5;
+    cueEl.style.transform='translate3d('+(ball.x-ux*back)+'px,'+(ball.y-uy*back)+'px,0) rotate('+(ang+Math.PI)+'rad)';
+    aim.classList.toggle('on',L>12);cueEl.classList.add('on');
     light.tx=px;light.ty=py;lastMove=T;
   }
   handle.addEventListener('pointerdown',function(e){
-    if(!enabled||still)return;e.preventDefault();
+    if(!enabled||still||ball.sc<1)return;e.preventDefault();
     try{handle.setPointerCapture(e.pointerId)}catch(x){}
-    if(moving)stopBall();
+    if(moving){ball.vx=ball.vy=0}
     drag={id:e.pointerId,dx:0,dy:0,L:0};handle.classList.add('drag');hint.classList.remove('on');aimTo(e);
   });
   handle.addEventListener('pointermove',function(e){if(drag&&e.pointerId===drag.id)aimTo(e)});
   function endDrag(e,fire){
     if(!drag||e.pointerId!==drag.id)return;
-    var d=drag;drag=null;handle.classList.remove('drag');aim.classList.remove('on');
-    if(fire&&d.L>14){var s=Math.min(d.L*7.2,1200),m=Math.hypot(d.dx,d.dy)||1;shoot(d.dx/m*s,d.dy/m*s)}
+    var d=drag;drag=null;handle.classList.remove('drag');aim.classList.remove('on');cueEl.classList.remove('on');
+    if(fire&&d.L>14){var s=Math.min(d.L*7.4,1250),m=Math.hypot(d.dx,d.dy)||1;shoot(d.dx/m*s,d.dy/m*s)}
   }
   handle.addEventListener('pointerup',function(e){endDrag(e,true)});
   handle.addEventListener('pointercancel',function(e){endDrag(e,false)});
   handle.addEventListener('keydown',function(e){
     if(!enabled||still)return;
     var v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-    if(!v&&(e.key==='Enter'||e.key===' ')){var cx=(rect.x0+rect.x1)/2-ball.x,cy=(rect.y0+rect.y1)/2-ball.y;var m=Math.hypot(cx,cy)||1;v=[cx/m+(Math.random()-.5),cy/m+(Math.random()-.5)]}
-    if(!v)return;e.preventDefault();var m2=Math.hypot(v[0],v[1])||1;shoot(v[0]/m2*720,v[1]/m2*720);
+    if(!v&&(e.key==='Enter'||e.key===' ')){var tx=balls.length>1?balls[1].x:(rect.x0+rect.x1)/2,ty=balls.length>1?balls[1].y:(rect.y0+rect.y1)/2;var cx=tx-ball.x,cy=ty-ball.y,m=Math.hypot(cx,cy)||1;v=[cx/m+(Math.random()-.5)*.1,cy/m+(Math.random()-.5)*.1]}
+    if(!v)return;e.preventDefault();var m2=Math.hypot(v[0],v[1])||1;shoot(v[0]/m2*820,v[1]/m2*820);
   });
 
-  /* hold still */
   stillBtn.addEventListener('click',function(){
     still=!still;stillBtn.setAttribute('aria-pressed',still);
-    if(still){if(moving)stopBall();drag=null;aim.classList.remove('on');hint.classList.remove('on');tchip.classList.remove('on');enabled=false;handle.hidden=true}
+    if(still){balls.forEach(function(b){b.vx=b.vy=0});moving=false;timing=false;drag=null;aim.classList.remove('on');cueEl.classList.remove('on');hint.classList.remove('on');tchip.classList.remove('on');enabled=false;handle.hidden=true}
     else{resize();handle.hidden=!enabled;if(!flicked)hint.classList.add('on')}
     sync();
   });
 
-  /* lifecycle: pause off-screen and in hidden tabs */
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting;sync()},{threshold:0}).observe(hero);
   document.addEventListener('visibilitychange',function(){docVis=!document.hidden;sync()});
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();RM=true;api.sync();RM=rmQ.matches});
