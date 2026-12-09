@@ -458,39 +458,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .demo-rec{display:grid;justify-items:center;gap:12px}
 .phone{position:relative;width:282px;padding:12px;border-radius:46px;background:linear-gradient(160deg,#2b3a34,#0d1512);box-shadow:0 50px 100px -30px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,255,255,.08)}
 .ph-notch{position:absolute;left:50%;top:20px;width:86px;height:22px;border-radius:12px;background:#050a08;transform:translateX(-50%);z-index:5}
-.ph-screen{position:relative;height:540px;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0f3d2d,#08261c);padding:52px 18px 18px;color:var(--ink)}
 .ph-rec{position:absolute;right:18px;top:16px;display:flex;align-items:center;gap:5px;font:700 .62rem var(--body);letter-spacing:.08em;color:#ff8a7a}
 .ph-rec i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:live 1.4s infinite}
-.ph-top{display:flex;justify-content:space-between;align-items:center}
-.ph-top b{font:700 1.3rem var(--display);letter-spacing:-.02em}
-.ph-state{font:700 .72rem var(--display);padding:4px 10px;border-radius:999px;background:rgba(121,215,244,.15);color:var(--chalk)}
-.ph-state.run{background:rgba(255,207,61,.16);color:var(--yellow)}
-.ph-state.pay{background:rgba(255,106,92,.16);color:var(--red)}
-.ph-clock{margin-top:26px;font:800 3rem var(--display);letter-spacing:-.04em;color:var(--chalk);line-height:1;transition:color .4s}
-.ph-screen.run .ph-clock{color:var(--yellow)}
-.ph-amt{margin-top:6px;font:700 1.5rem var(--display)}
-.ph-rate{font-size:.78rem;color:var(--dim)}
-.ph-menu{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
-.ph-chip{padding:8px 11px;border-radius:999px;border:1px solid var(--line);font:600 .8rem var(--display);transition:background .25s,transform .25s}
-.ph-chip.hit{background:var(--yellow);color:#201600;transform:scale(.94)}
-.ph-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:absolute;left:18px;right:18px;bottom:22px}
-.ph-btn{display:grid;place-items:center;height:52px;border-radius:16px;font:700 1.05rem var(--display);transition:transform .2s,filter .2s}
-.ph-btn.go{background:var(--yellow);color:#201600}
-.ph-btn.stop{background:rgba(255,106,92,.18);color:var(--red);border:1px solid rgba(255,106,92,.5)}
-.ph-btn.hit{transform:scale(.93);filter:brightness(1.2)}
-.ph-bill{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 22px;border-radius:26px 26px 0 0;background:#f4efe2;color:#14221c;transform:translateY(105%);transition:transform .6s var(--ease)}
-.ph-bill.on{transform:none}
-.ph-bl,.ph-tot{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(20,34,28,.2);font-size:.92rem}
-.ph-bl i{font-style:normal}
-.ph-tot{border:0;font:800 1.5rem var(--display);padding-top:12px}
-.ph-btn.paid{margin-top:12px;background:#14221c;color:#fff}
-.ph-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(8,38,28,.96);opacity:0;transition:opacity .5s}
-.ph-done.on{opacity:1}
-.ph-check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#201600;transform:scale(.4);transition:transform .6s var(--ease)}
-.ph-done.on .ph-check{transform:none}
-.ph-check svg{width:44px;height:44px}
-.ph-done b{font:800 1.8rem var(--display)}
-.ph-done small{color:var(--dim)}
 .ph-finger{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.4);z-index:6;opacity:0;transition:transform .7s var(--ease),opacity .3s;pointer-events:none}
 .ph-finger.on{opacity:1}
 .ph-finger i{position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--yellow);opacity:0}
@@ -508,6 +477,133 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   .ph-screen{height:min(540px,140vw)}
 }
 .rm .ph-finger{display:none}
+
+/* phone app screen */
+.ph-screen{position:relative;height:540px;border-radius:36px;overflow:hidden;background:radial-gradient(130% 55% at 50% 0,#165a41,#08261c 72%);padding:38px 12px 12px;color:var(--ink)}
+.ph-sb{position:absolute;left:26px;top:15px;font:700 .66rem var(--display)}
+.ph-hd{display:flex;justify-content:space-between;align-items:flex-end;padding:2px 4px 0}
+.ph-hd small{display:block;font-size:.6rem;color:var(--dim);letter-spacing:.02em}
+.ph-hd b{font:800 1rem var(--display);letter-spacing:-.02em}
+.ph-today{text-align:right}
+.ph-today b{display:inline-block;color:var(--yellow);font-size:1.1rem}
+.ph-today b.pop{animation:popn .8s var(--ease)}
+@keyframes popn{35%{transform:scale(1.35);text-shadow:0 0 14px rgba(255,207,61,.8)}}
+.ph-pills{display:flex;gap:5px;margin:10px 0;min-height:22px}
+.ph-pills span{display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.07);font:700 .6rem var(--display);white-space:nowrap}
+.ph-pills i{width:6px;height:6px;border-radius:50%}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pc{position:relative;padding:6px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:border-color .4s,background .4s,transform .25s}
+.pc.run{border-color:rgba(255,207,61,.42);background:rgba(255,207,61,.07)}
+.pc.pay{border-color:rgba(255,106,92,.55);background:rgba(255,106,92,.09)}
+.pc.free{border-color:rgba(121,215,244,.35)}
+.pc.hit{transform:scale(.94)}
+.pc-art{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden}
+.pc-art .gs{position:absolute;inset:0}
+.pc-n{display:flex;align-items:center;gap:4px;margin-top:5px;font:700 .64rem var(--display);color:var(--dim)}
+.pc-n svg{width:11px;height:11px;flex:none}
+.pc-t{font:800 .9rem var(--display);letter-spacing:-.02em;color:var(--chalk);line-height:1.2}
+.pc.run .pc-t{color:var(--yellow)}.pc.pay .pc-t{color:var(--red)}
+.pc-t small{font:600 .56rem var(--body);color:var(--dim);margin-left:4px}
+.mt{position:absolute;inset:0;border-radius:7px;background:linear-gradient(160deg,#7a4d27,#4a2d15)}
+.mt::before{content:"";position:absolute;inset:5px;border-radius:3px;background:radial-gradient(100% 100% at 50% 30%,#2fa36f,#16704a)}
+.mt i{position:absolute;width:7px;height:7px;border-radius:50%;box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.mt .b1{left:62%;top:38%;background:#e8402f}.mt .b2{left:70%;top:52%;background:#ffcf3d}.mt .b3{left:66%;top:62%;background:#1b1b1b}
+.mt .cb{left:22%;top:46%;background:#f6f2e6;animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%,20%{transform:none}55%{transform:translate(40px,-2px)}100%{transform:none}}
+.ph-sheet{position:absolute;left:0;right:0;bottom:0;height:75%;padding:8px 14px 14px;border-radius:24px 24px 0 0;background:linear-gradient(#134434,#0a2a1f 40%);box-shadow:0 -24px 40px rgba(0,0,0,.55);transform:translateY(103%);transition:transform .55s var(--ease);z-index:3}
+.ph-sheet.on{transform:none}
+.ph-sheet::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:0 auto 8px}
+.sh-hd{display:flex;justify-content:space-between;align-items:center}
+.sh-hd b{display:flex;align-items:center;gap:6px;font:800 1.1rem var(--display)}
+.sh-hd svg{width:16px;height:16px}
+.ph-state{font:700 .66rem var(--display);padding:4px 10px;border-radius:999px;background:rgba(121,215,244,.15);color:var(--chalk)}
+.ph-state.run{background:rgba(255,207,61,.16);color:var(--yellow)}
+.ph-state.pay{background:rgba(255,106,92,.16);color:var(--red)}
+.sh-scr{position:relative;aspect-ratio:16/7;margin:9px 0}
+.sh-scr .gs{position:absolute;inset:0;border-radius:10px}
+.sh-mid{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .fg{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;filter:drop-shadow(0 0 4px rgba(255,207,61,.6))}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 .9rem var(--display);letter-spacing:-.02em;color:var(--yellow)}
+.sh-amt small{display:block;font-size:.62rem;color:var(--dim)}
+.sh-amt b{display:block;font:800 1.7rem var(--display);letter-spacing:-.03em;line-height:1.1}
+.sh-menu{display:flex;gap:7px;margin-top:12px}
+.ph-chip{position:relative;padding:7px 10px;border-radius:999px;border:1px solid var(--line);font:600 .72rem var(--display);transition:background .25s,transform .25s}
+.ph-chip.hit{background:var(--yellow);color:#201600;transform:scale(.92)}
+.ph-chip em{position:absolute;top:-7px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--yellow);color:#201600;font:800 .62rem/18px var(--display);font-style:normal;text-align:center;transform:scale(0);transition:transform .3s var(--ease)}
+.ph-chip em.on{transform:scale(1)}
+.ph-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:absolute;left:14px;right:14px;bottom:14px}
+.ph-btn{display:grid;place-items:center;height:46px;border-radius:14px;font:700 1rem var(--display);transition:transform .2s,filter .2s}
+.ph-btn.go{background:var(--yellow);color:#201600}
+.ph-btn.stop{background:rgba(255,106,92,.18);color:var(--red);border:1px solid rgba(255,106,92,.5)}
+.ph-btn.hit{transform:scale(.93);filter:brightness(1.2)}
+.ph-bill{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 14px;border-radius:22px 22px 0 0;background:#f4efe2;color:#14221c;transform:translateY(105%);transition:transform .6s var(--ease);z-index:2}
+.ph-bill.on{transform:none}
+.ph-bl,.ph-tot{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed rgba(20,34,28,.2);font-size:.88rem}
+.ph-tot{border:0;font:800 1.45rem var(--display);padding-top:10px}
+.ph-btn.paid{margin-top:10px;background:#14221c;color:#fff}
+.ph-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(8,38,28,.96);opacity:0;transition:opacity .5s;z-index:4}
+.ph-done.on{opacity:1}
+.ph-check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#201600;transform:scale(.4);transition:transform .6s var(--ease);box-shadow:0 0 0 10px rgba(255,207,61,.15)}
+.ph-done.on .ph-check{transform:none}
+.ph-check svg{width:44px;height:44px}
+.ph-done b{font:800 1.8rem var(--display)}
+.ph-done small{color:var(--dim)}
+
+.ph-tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 8px 14px;background:rgba(3,21,16,.8);border-top:1px solid rgba(255,255,255,.08);font:700 .56rem var(--display);color:var(--faint)}
+.ph-tabs span{display:grid;justify-items:center;gap:3px}
+.ph-tabs svg{width:17px;height:17px}
+.ph-tabs .on{color:var(--yellow)}
+@media(max-width:860px) and (max-height:720px){#floor .feed,#floor .tabs{display:none}#floor .pills{margin-bottom:6px}}
+
+/* animated game screens (sample scenes, not real games) */
+.gs{position:relative;overflow:hidden;background:#020705;border:1.5px solid #2c4a3f;border-radius:6px;transition:border-color .5s,box-shadow .5s}
+.gs .sc{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.gs .sc i,.gs .sc b{position:absolute;display:block}
+.gs-off{position:absolute;inset:0;display:grid;place-items:center;color:rgba(121,215,244,.6);transition:opacity .4s}
+.gs-off svg{width:30%;max-width:22px;min-width:10px;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.gs-pause{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(80,20,14,.55);color:#fff;font:800 .56rem var(--display);letter-spacing:.06em;text-transform:uppercase;transition:opacity .4s}
+.run .gs .sc{opacity:1}
+.run .gs .gs-off,.pay .gs .gs-off{opacity:0}
+.run .gs{border-color:#5a8f7c;box-shadow:0 0 16px -2px rgba(110,170,255,.5)}
+.pay .gs{border-color:rgba(255,106,92,.7)}
+.pay .gs .sc{opacity:.55;filter:grayscale(.5)}
+.pay .gs .sc,.pay .gs .sc::before,.pay .gs .sc::after,.pay .gs .sc i,.pay .gs .sc b,.pay .gs .sc i::before,.pay .gs .sc i::after{animation-play-state:paused}
+.pay .gs .gs-pause{opacity:1}
+.sc.race{background:linear-gradient(#2a1458,#b8407f 36%,#ff9d57 50%,#123524 50%)}
+.sc.race::before{content:"";position:absolute;left:0;right:0;top:50%;bottom:0;background:#2e313c;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.sc.race::after{content:"";position:absolute;left:48.6%;width:2.8%;top:50%;bottom:0;background:repeating-linear-gradient(#ffe9a8 0 4px,transparent 4px 10px);animation:roadln .3s linear infinite}
+@keyframes roadln{to{background-position:0 10px}}
+.sc.race i{left:39%;bottom:7%;width:22%;height:22%;border-radius:35% 35% 15% 15%;background:linear-gradient(#ff6a5c,#b8241b);box-shadow:0 2px 0 rgba(0,0,0,.6);animation:steer 1.6s ease-in-out infinite}
+.sc.race b{left:64%;top:16%;width:13%;aspect-ratio:1;border-radius:50%;background:#ffd36b;box-shadow:0 0 10px #ffb347}
+@keyframes steer{0%,100%{transform:translateX(-28%)}50%{transform:translateX(28%)}}
+.sc.field{background:repeating-linear-gradient(90deg,#2e8f45 0 9px,#38a653 9px 18px);animation:fieldpan 1.2s linear infinite}
+@keyframes fieldpan{to{background-position:18px 0}}
+.sc.field::before{content:"";position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;border:1.5px solid rgba(255,255,255,.65);border-radius:50%;transform:translate(-50%,-50%)}
+.sc.field::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:rgba(255,255,255,.65)}
+.sc.field i{width:9%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 1px 2px #000;z-index:1;animation:kick 2.4s ease-in-out infinite}
+@keyframes kick{0%,100%{left:16%;top:62%}30%{left:52%;top:22%}62%{left:80%;top:58%}}
+.sc.field b{left:30%;top:30%;width:7%;aspect-ratio:1;border-radius:50%;background:#2a6df4;box-shadow:24px 14px 0 #e8402f,40px -4px 0 #2a6df4;animation:bob 1.2s ease-in-out infinite}
+.sc.space{background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 70%,#9cf 0 1px,transparent 1.6px),linear-gradient(#0b0f33,#1a0b33);background-size:26px 26px,38px 38px,100% 100%;animation:stars 1.6s linear infinite}
+@keyframes stars{to{background-position:0 26px,0 38px,0 0}}
+.sc.space::before{content:"";position:absolute;left:26%;top:14%;width:9%;height:14%;border-radius:2px;background:#ff6ab0;box-shadow:16px 0 #ff6ab0,32px 0 #ffcf3d;animation:inv 1.2s steps(2) infinite}
+@keyframes inv{50%{transform:translateX(5px)}}
+.sc.space i{left:43%;bottom:6%;width:14%;height:24%;animation:steer 2s ease-in-out infinite}
+.sc.space i::before{content:"";position:absolute;inset:0;background:linear-gradient(#79f4e4,#2a6df4);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+.sc.space i::after{content:"";position:absolute;left:46%;bottom:110%;width:2px;height:70%;background:#ffef7a;box-shadow:0 0 4px #ffef7a;animation:zap .5s linear infinite}
+@keyframes zap{from{transform:translateY(0);opacity:1}to{transform:translateY(-260%);opacity:0}}
+.sc.neon{background:linear-gradient(#140a33,#4a1670 58%,#0b0716 58%)}
+.sc.neon::before{content:"";position:absolute;left:0;right:0;bottom:42%;height:38%;background:#1d1446;clip-path:polygon(0 45%,8% 45%,8% 12%,16% 12%,16% 55%,26% 55%,26% 0,34% 0,34% 32%,46% 32%,46% 16%,56% 16%,56% 48%,66% 48%,66% 6%,76% 6%,76% 36%,88% 36%,88% 22%,100% 22%,100% 100%,0 100%)}
+.sc.neon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,rgba(255,90,210,.75) 0 1px,transparent 1px 13px),repeating-linear-gradient(rgba(255,90,210,.75) 0 1px,transparent 1px 7px);animation:gridf .45s linear infinite}
+@keyframes gridf{to{background-position:0 0,0 7px}}
+.sc.neon i{left:50%;top:38%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border:1.5px solid #7ff6ff;border-radius:50%;box-shadow:0 0 6px #7ff6ff;z-index:1;animation:aim 2.2s ease-in-out infinite}
+.sc.neon b{left:18%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffcf3d,#ff4fa8);box-shadow:0 0 12px #ff4fa8}
+@keyframes aim{0%,100%{transform:translate(-30%,10%)}40%{transform:translate(40%,-20%)}70%{transform:translate(10%,30%)}}
+.rm .gs .sc,.rm .gs .sc *,.rm .gs .sc::before,.rm .gs .sc::after{animation:none!important}
 
 /* trust and value */
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;padding:0}
@@ -554,6 +650,10 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .plan .tile.k-pc.pay .deco::before{background:#3a1511}
 .plan .tile.k-pc .deco::after{inset:auto 32% 10% 32%;height:26%;border-radius:50%;background:#3a5e50}
 .plan .tile.k-pod .ball,.plan .tile.k-pc .ball{display:none}
+.plan .tile.k-pod .deco::before,.plan .tile.k-pc .deco::before{display:none}
+.plan .tile .gs{position:absolute;left:9%;right:9%;top:6%;height:46%;border-width:2px}
+.plan .tile.k-pc .gs{left:7%;right:7%}
+.plan .tile.k-pod .bd,.plan .tile.k-pc .bd{top:74%}
 .plan .tile.k-pod .pp.a,.plan .tile.k-pc .pp.a{top:auto;bottom:14%;left:28%}.plan .tile.k-pod .pp.b,.plan .tile.k-pc .pp.b{bottom:14%;right:28%}
 .plan .tile.k-pc .pp.b{display:none}
 .plan .tile.k-snk .bd{top:auto;bottom:14%;transform:translate(-50%,0);min-width:0;width:auto;padding:4px 12px 5px}
@@ -732,20 +832,36 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <div class="phone" aria-hidden="true">
       <div class="ph-notch"></div>
       <div class="ph-screen" id="phScreen">
+        <span class="ph-sb">9:41</span>
         <div class="ph-rec"><i></i>REC</div>
-        <div class="ph-top"><b>Snooker 3</b><span id="phState" class="ph-state free">Free</span></div>
-        <div class="ph-clock num" id="phClock">0:00:00</div>
-        <div class="ph-amt num" id="phAmt">₹0</div>
-        <div class="ph-rate">₹4 a minute</div>
-        <div class="ph-menu"><span class="ph-chip" id="phChai">Chai ₹20</span><span class="ph-chip">Samosa ₹30</span><span class="ph-chip">Maggi ₹70</span></div>
-        <div class="ph-btns"><span class="ph-btn go" id="phStart">Start</span><span class="ph-btn stop" id="phStop">Stop</span></div>
-        <div class="ph-bill" id="phBill">
-          <div class="ph-bl"><span>Game, <i id="phMin">45</i> min</span><b class="num" id="phGame">₹180</b></div>
-          <div class="ph-bl"><span>Chai × <i id="phCq">2</i></span><b class="num" id="phFood">₹40</b></div>
-          <div class="ph-tot"><span>Total</span><b class="num" id="phTot">₹220</b></div>
-          <span class="ph-btn paid" id="phPaid">Paid</span>
+        <div class="ph-hd"><div><small>PlayLedger</small><b>Your Game Zone</b></div><div class="ph-today"><small>Today</small><b class="num" id="phToday">₹8,300</b></div></div>
+        <div class="ph-pills" id="phPills"></div>
+        <div class="ph-grid">
+          <div class="pc run" data-b="3130"><div class="pc-art"><div class="mt"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="cb"></i></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>Snooker 1</div><div class="pc-t num"></div></div>
+          <div class="pc run" data-b="2290"><div class="pc-art"><div class="gs"><div class="sc race"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 3.2a2 2 0 0 1-3.5.9L15 14H9l-1.9 2.6a2 2 0 0 1-3.5-.9L3 12.5A4 4 0 0 1 7 8Z"/></svg>PS 1</div><div class="pc-t num"></div></div>
+          <div class="pc run" data-b="1480"><div class="pc-art"><div class="gs"><div class="sc field"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 3.2a2 2 0 0 1-3.5.9L15 14H9l-1.9 2.6a2 2 0 0 1-3.5-.9L3 12.5A4 4 0 0 1 7 8Z"/></svg>PS 2</div><div class="pc-t num"></div></div>
+          <div class="pc free" id="pc3"><div class="pc-art"><div class="gs"><div class="sc neon"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>PC 3</div><div class="pc-t num" id="pc3t">Free</div></div>
+          <div class="pc run" data-b="2710"><div class="pc-art"><div class="gs"><div class="sc space"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>PC 4</div><div class="pc-t num"></div></div>
+          <div class="pc pay"><div class="pc-art"><div class="gs"><div class="sc race"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div><div class="pc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 3.2a2 2 0 0 1-3.5.9L15 14H9l-1.9 2.6a2 2 0 0 1-3.5-.9L3 12.5A4 4 0 0 1 7 8Z"/></svg>Xbox 1</div><div class="pc-t num">₹180<small>to pay</small></div></div>
         </div>
-        <div class="ph-done" id="phDone"><div class="ph-check"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b id="phDoneT">₹220 paid</b><small>Table is free again</small></div>
+        <div class="ph-tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Floor</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6M9 12h6"/></svg>Bills</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5Z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/></svg>Menu</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</span></div>
+        <div class="ph-sheet" id="phSheet">
+          <div class="sh-hd"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>PC 3</b><span id="phState" class="ph-state free">Free</span></div>
+          <div class="sh-scr free" id="shScr"><div class="gs"><div class="sc neon"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div></div>
+          <div class="sh-mid">
+            <div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="bg" cx="40" cy="40" r="36"/><circle class="fg" id="phRingFg" cx="40" cy="40" r="36"/></svg><span class="num" id="phRingT">0:00:00</span></div>
+            <div class="sh-amt"><small>So far</small><b class="num" id="phAmt">₹0</b><small>₹2 a minute</small></div>
+          </div>
+          <div class="sh-menu"><span class="ph-chip" id="phChai">Chai ₹20<em id="phChaiN">0</em></span><span class="ph-chip">Samosa ₹30</span></div>
+          <div class="ph-btns"><span class="ph-btn go" id="phStart">Start</span><span class="ph-btn stop" id="phStop">Stop</span></div>
+          <div class="ph-bill" id="phBill">
+            <div class="ph-bl"><span>PC 3, 60 min</span><b class="num">₹120</b></div>
+            <div class="ph-bl"><span>Chai × 2</span><b class="num">₹40</b></div>
+            <div class="ph-tot"><span>Total</span><b class="num">₹160</b></div>
+            <span class="ph-btn paid" id="phPaid">Paid</span>
+          </div>
+        </div>
+        <div class="ph-done" id="phDone"><div class="ph-check"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>₹160 paid</b><small>PC 3 is free again</small></div>
         <div class="ph-finger" id="phFinger"><i></i></div>
       </div>
       <div class="ph-prog"><i id="phProg"></i></div>
@@ -1005,7 +1121,8 @@ units.forEach(function(u){
   u.kc=u.kind==='Snooker'?'k-snk':u.kind==='PC'?'k-pc':'k-pod';
   d.className='tile '+u.kc+' '+u.st+(u.focus?' focus':'');d.id='t_'+u.id;
   var P=LAYOUT[u.id];d.style.cssText='--l:'+P[0]+'%;--t:'+P[1]+'%;--w:'+P[2]+'%;--h:'+P[3]+'%;--ml:'+P[4]+'%;--mt:'+P[5]+'%;--mw:'+P[6]+'%;--mh:'+P[7]+'%';
-  d.innerHTML='<div class="deco"><i class="ball c"></i><i class="ball r1"></i><i class="ball r2"></i><i class="ball r3"></i><i class="ball r4"></i><i class="pp a"></i><i class="pp b"></i></div><div class="bd"><div class="tn">'+ICON[u.kind]+(u.short||u.name)+'</div><div class="tt num"></div><div class="ta num"></div></div>';
+  var SCN={p1:'race',p2:'field',x1:'space',c1:'neon'};
+  d.innerHTML='<div class="deco">'+(u.kc==='k-snk'?'':'<div class="gs"><div class="sc '+(SCN[u.id]||'race')+'"><i></i><b></b></div><span class="gs-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span class="gs-pause">Paused</span></div>')+'<i class="ball c"></i><i class="ball r1"></i><i class="ball r2"></i><i class="ball r3"></i><i class="ball r4"></i><i class="pp a"></i><i class="pp b"></i></div><div class="bd"><div class="tn">'+ICON[u.kind]+(u.short||u.name)+'</div><div class="tt num"></div><div class="ta num"></div></div>';
   d.setAttribute('role','button');d.tabIndex=0;
   var flip=function(){
     var now=performance.now();
@@ -1131,44 +1248,72 @@ new IntersectionObserver(function(en){reelOn=en[0].isIntersecting;if(!reelOn)cur
 /* ---------- screen-recording demo (phone) ---------- */
 (function(){
   var scr=$('#phScreen');if(!scr)return;
-  var fin=$('#phFinger'),sub=$('#phSub'),prog=$('#phProg'),stEl=$('#phState'),clk=$('#phClock'),amtEl=$('#phAmt');
-  var bill=$('#phBill'),done=$('#phDone'),chai=$('#phChai'),lis=$$('#dSteps li');
-  var LEN=14500,timers=[],raf=0,t0=0,running=false,runFrom=-1,cq=0;
-  var MIN=45;
+  var fin=$('#phFinger'),sub=$('#phSub'),prog=$('#phProg'),lis=$$('#dSteps li');
+  var sheet=$('#phSheet'),shScr=$('#shScr'),stEl=$('#phState'),ringT=$('#phRingT'),ringFg=$('#phRingFg'),amtEl=$('#phAmt');
+  var bill=$('#phBill'),done=$('#phDone'),chai=$('#phChai'),chaiN=$('#phChaiN'),todayEl=$('#phToday'),pillsEl=$('#phPills');
+  var card=$('#pc3'),cardT=$('#pc3t'),cards=$$('.pc',scr),start=$('#phStart'),stop=$('#phStop'),paid=$('#phPaid');
+  var RATE=2,MIN=60,LEN=17000,TODAY=8300,C=226.2;
+  var timers=[],raf=0,t0=0,running=false,runFrom=-1,cq=0,today=TODAY,m=0;
   function at(ms,fn){timers.push(setTimeout(fn,ms))}
   function pos(n){var x=0,y=0;while(n&&n!==scr){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return [x,y]}
   function point(n){var p=pos(n);fin.classList.add('on');fin.style.transform='translate('+(p[0]+n.offsetWidth*.5)+'px,'+(p[1]+n.offsetHeight*.55)+'px)'}
   function tap(n){fin.classList.remove('tap');void fin.offsetWidth;fin.classList.add('tap');n.classList.add('hit');setTimeout(function(){n.classList.remove('hit')},260)}
   function step(i,txt){lis.forEach(function(l,k){l.classList.toggle('on',k===i)});sub.textContent=txt}
-  function state(c,t){stEl.className='ph-state '+c;stEl.textContent=t}
-  function paintClock(m){var mm=Math.floor(m),ss=Math.floor((m-mm)*60);clk.textContent='0:'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;amtEl.textContent=inr(mm*4+cq*20)}
+  function state(c,t){stEl.className='ph-state '+c;stEl.textContent=t;shScr.className='sh-scr '+c}
+  function setCard(st){card.className='pc '+st}
+  function clockTxt(v){var h=Math.floor(v/60),mm=Math.floor(v%60),ss=Math.floor((v-Math.floor(v))*60);return h+':'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss}
+  function paint(v){m=v;ringT.textContent=clockTxt(v);ringFg.style.strokeDashoffset=(C*(1-Math.min(1,v/60))).toFixed(1);amtEl.textContent=inr(Math.floor(v)*RATE+cq*20)}
+  function pills(){
+    var r=0,f=0,p=0;cards.forEach(function(c){if(c.classList.contains('run'))r++;else if(c.classList.contains('pay'))p++;else f++});
+    pillsEl.innerHTML='<span><i style="background:var(--yellow)"></i>'+r+' playing</span><span><i style="background:var(--chalk)"></i>'+f+' free</span><span><i style="background:var(--red)"></i>'+p+' to pay</span>';
+  }
+  function paintCards(now){
+    var e=(now-t0)/1000;
+    cards.forEach(function(c){
+      if(c===card)return;
+      if(c.classList.contains('run'))$('.pc-t',c).textContent=fmt(+c.dataset.b+e);
+    });
+    if(card.classList.contains('run'))cardT.textContent=clockTxt(m);
+    else if(card.classList.contains('pay'))cardT.innerHTML=inr(MIN*RATE+cq*20)+'<small>to pay</small>';
+    else cardT.textContent='Free';
+  }
+  function badge(){chaiN.textContent=cq;chaiN.classList.toggle('on',cq>0)}
   function reset(){
-    timers.forEach(clearTimeout);timers=[];runFrom=-1;cq=0;
-    scr.classList.remove('run');state('free','Free');clk.textContent='0:00:00';amtEl.textContent='₹0';
-    bill.classList.remove('on');done.classList.remove('on');fin.classList.remove('on','tap');
-    step(0,'Tap Start. The timer runs.');
+    timers.forEach(clearTimeout);timers=[];runFrom=-1;cq=0;today=TODAY;badge();
+    sheet.classList.remove('on');bill.classList.remove('on');done.classList.remove('on');fin.classList.remove('on','tap');
+    setCard('free');state('free','Free');paint(0);pills();todayEl.textContent=inr(today);
   }
   function loop(){
     if(!running)return;
-    var e=(performance.now()-t0)%LEN;prog.style.width=(e/LEN*100)+'%';
-    if(runFrom>=0){var k=Math.min(1,(performance.now()-runFrom)/3400);paintClock(MIN*k)}
+    var now=performance.now(),e=(now-t0)%LEN;prog.style.width=(e/LEN*100)+'%';
+    if(runFrom>=0)paint(MIN*Math.min(1,(now-runFrom)/3400));
+    paintCards(now);
     raf=requestAnimationFrame(loop);
   }
   function play(){
     reset();t0=performance.now();
-    var start=$('#phStart'),stop=$('#phStop'),paid=$('#phPaid');
-    at(500,function(){point(start)});
-    at(1400,function(){tap(start);scr.classList.add('run');state('run','Running');runFrom=performance.now()});
-    at(5000,function(){step(1,'Tap Chai. It goes on the bill.');point(chai)});
-    at(5900,function(){tap(chai);cq=1});
-    at(6700,function(){tap(chai);cq=2});
-    at(7600,function(){step(2,'Tap Stop. The total is ready.');point(stop)});
-    at(8500,function(){tap(stop);runFrom=-1;paintClock(MIN);state('pay','To pay');bill.classList.add('on')});
-    at(10600,function(){step(3,'Tap Paid. Done.');point(paid)});
-    at(11600,function(){tap(paid);done.classList.add('on');fin.classList.remove('on')});
+    step(0,'Yellow is playing. Blue is free.');
+    at(900,function(){point(card)});
+    at(1700,function(){tap(card);sheet.classList.add('on')});
+    at(2500,function(){step(0,'Tap Start. The timer runs.');point(start)});
+    at(3300,function(){tap(start);setCard('run');state('run','Playing');runFrom=performance.now();pills()});
+    at(7000,function(){step(1,'Tap Chai. It goes on the bill.');point(chai)});
+    at(7700,function(){tap(chai);cq=1;badge()});
+    at(8400,function(){tap(chai);cq=2;badge()});
+    at(9200,function(){step(2,'Tap Stop. The total is ready.');point(stop)});
+    at(9900,function(){tap(stop);runFrom=-1;paint(MIN);state('pay','To pay');setCard('pay');pills();bill.classList.add('on')});
+    at(11900,function(){step(3,'Tap Paid. Done.');point(paid)});
+    at(12600,function(){tap(paid);done.classList.add('on');fin.classList.remove('on')});
+    at(14300,function(){
+      var got=MIN*RATE+cq*20;
+      done.classList.remove('on');sheet.classList.remove('on');bill.classList.remove('on');
+      setCard('free');state('free','Free');pills();today+=got;todayEl.textContent=inr(today);
+      todayEl.classList.remove('pop');void todayEl.offsetWidth;todayEl.classList.add('pop');
+      sub.textContent=inr(got)+' added to today. PC 3 is free again.';
+    });
     at(LEN,function(){if(running)play()});
   }
-  function staticView(){reset();scr.classList.add('run');paintClock(MIN);state('pay','To pay');bill.classList.add('on');step(2,'Tap Stop. The total is ready.');prog.style.width='100%'}
+  function staticView(){reset();t0=performance.now();sheet.classList.add('on');setCard('run');state('run','Playing');cq=2;badge();paint(42);pills();paintCards(t0);step(0,'Tap Start. The timer runs.');prog.style.width='100%'}
   function setOn(on){
     if(on===running)return;running=on;
     if(on){if(reduce){running=false;staticView();return}play();raf=requestAnimationFrame(loop)}
@@ -1176,7 +1321,7 @@ new IntersectionObserver(function(en){reelOn=en[0].isIntersecting;if(!reelOn)cur
   }
   new IntersectionObserver(function(en){setOn(en[0].isIntersecting&&!document.hidden)},{threshold:.3}).observe(scr);
   document.addEventListener('visibilitychange',function(){if(document.hidden)setOn(false)});
-  if(reduce)staticView();
+  if(reduce)staticView();else{reset();t0=performance.now();paintCards(t0)}
 })();
 
 /* ---------- word reveal ---------- */
