@@ -231,6 +231,24 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .contacts span{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,2.2vw,1.7rem);letter-spacing:-.02em;word-break:break-word}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;color:var(--faint);font-size:.88rem}
 
+/* pricing */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pricing{position:relative;background:var(--b900);padding:clamp(72px,10vw,140px) var(--pad);border-top:1px solid var(--line)}
+.pricing h2{font-size:clamp(2.4rem,7vw,6rem);letter-spacing:-.05em;line-height:.9;font-variation-settings:"wdth" 86}
+.pricing .lead{margin-top:20px;color:var(--dim);max-width:30em;font-size:clamp(1.05rem,1.4vw,1.25rem)}
+.ptable-wrap{margin-top:clamp(32px,5vw,56px);max-width:760px}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid rgba(121,215,244,.55);border-radius:24px;overflow:hidden;background:rgba(3,21,16,.6)}
+.ptable th,.ptable td{padding:clamp(14px,2.4vw,26px) clamp(12px,2.2vw,24px);text-align:left;border-bottom:1px solid rgba(121,215,244,.3);border-right:1px solid rgba(121,215,244,.3)}
+.ptable tr>*:last-child{border-right:0}.ptable tbody tr:last-child>*{border-bottom:0}
+.ptable thead th{font-family:var(--display);font-weight:600;font-size:clamp(1rem,2vw,1.35rem)}
+.ptable tbody th{font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,2.6vw,1.7rem);letter-spacing:-.02em}
+.ptable small{display:block;font:400 clamp(.8rem,1.4vw,.95rem) var(--body);color:var(--dim);letter-spacing:0;margin-top:2px}
+.ptable td{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,3vw,2rem);letter-spacing:-.03em}
+.ptable .yr{background:#b9f5d8;color:#06201a}
+.ptable thead .yr{background:#062319;color:var(--ink)}
+.pnote{margin-top:28px;display:grid;gap:4px;font-size:1.1rem}
+.pnote span{color:var(--dim);font-style:italic;font-size:.95rem}
+
 /* hero scene (WebGL) */
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .hero.gl .scene{opacity:1}
@@ -528,6 +546,23 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       <button class="pl" aria-expanded="false" style="--c:var(--red)"><span class="tag"></span><div class="pl-bottom"><h3>Gaming zones</h3><div class="body"><p>Walk-ins come and go all day. See what is running, what is free and who still owes you.</p></div></div></button>
     </div>
   </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing" aria-labelledby="priceH">
+  <h2 id="priceH">Membership pricing</h2>
+  <p class="lead">Two plans. Pick the one that fits how many centres you run.</p>
+  <div class="ptable-wrap">
+    <table class="ptable">
+      <caption class="sr">PlayLedger membership pricing. GST extra on all plans.</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Monthly*</th><th scope="col" class="yr">Yearly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Single Center<small>1 center</small></th><td class="num">₹599</td><td class="yr num">₹5,999</td></tr>
+        <tr><th scope="row">Owner<small>Up to 4 centers</small></th><td class="num">₹1,199</td><td class="yr num">₹11,999</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pnote"><strong>GST extra on all plans.</strong><span>*Proposed monthly rates.</span></p>
 </section>
 
 <!-- CLOSE -->
