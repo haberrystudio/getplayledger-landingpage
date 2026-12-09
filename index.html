@@ -800,7 +800,7 @@ document.documentElement.classList.toggle('rm',RM);
 var heroCtl={sync:function(){}},gameCtl={end:function(){}};
 
 /* ---------- hero scene: raw WebGL, two small shaders ---------- */
-heroCtl=(function(){
+function initHero(){
   var api={sync:function(){}};
   var hero=$('#hero'),cv=$('#scene'),handle=$('#ballHandle'),hint=$('#ballHint'),tchip=$('#tchip'),aim=$('#aim'),stillBtn=$('#still'),h1el=$('#h1'),heroIn=$('.hero-in'),ctaEl=$('.hero-cta');
   if(RM)return api;
@@ -869,17 +869,19 @@ heroCtl=(function(){
   var FSB='precision mediump float;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d);a*=a;gl_FragColor=vec4(vec3(1.,.94,.78)*a*vA,a*vA);}';
 
   function mk(vs,fs,attr){
-    var p=gl.createProgram(),ok=true;
-    [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(function(x){
-      var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))ok=false;gl.attachShader(p,s);
-    });
-    gl.bindAttribLocation(p,0,attr);gl.linkProgram(p);
-    if(!ok||!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
-    return p;
+    var p=gl.createProgram();
+    [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(function(x){var sh=gl.createShader(x[0]);gl.shaderSource(sh,x[1]);gl.compileShader(sh);gl.attachShader(p,sh)});
+    gl.bindAttribLocation(p,0,attr);gl.linkProgram(p);return p;
   }
   var pA=mk(VSA,FSA,'a'),pB=mk(VSB,FSB,'aS');
-  if(!pA||!pB)return api;
+  /* compile off the main thread where the browser supports it, then start */
+  var pe=gl.getExtension('KHR_parallel_shader_compile');
+  function waitCompile(){
+    if(pe&&!(gl.getProgramParameter(pA,pe.COMPLETION_STATUS_KHR)&&gl.getProgramParameter(pB,pe.COMPLETION_STATUS_KHR))){requestAnimationFrame(waitCompile);return}
+    if(!gl.getProgramParameter(pA,gl.LINK_STATUS)||!gl.getProgramParameter(pB,gl.LINK_STATUS))return;
+    finish();
+  }
+  function finish(){
   function U(p,n){return gl.getUniformLocation(p,n)}
   var uA={size:U(pA,'uSize'),dpr:U(pA,'uDpr'),time:U(pA,'uTime'),light:U(pA,'uLight'),ball:U(pA,'uBall'),r:U(pA,'uBallR'),roll:U(pA,'uRoll'),rect:U(pA,'uRect'),rip:U(pA,'uRip')};
   var uB={size:U(pB,'uSize'),dpr:U(pB,'uDpr'),time:U(pB,'uTime'),light:U(pB,'uLight'),mouse:U(pB,'uMouse')};
@@ -888,7 +890,7 @@ heroCtl=(function(){
   function seedDust(n){var a=new Float32Array(n*3);for(var i=0;i<a.length;i++)a[i]=Math.random();dustN=n;gl.bindBuffer(gl.ARRAY_BUFFER,dust);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)}
 
   /* state */
-  var W=0,H=0,dpr=1,T=0,still=false,visible=true,docVis=!document.hidden,raf=0,last=0,shown=false;
+  var W=0,H=0,dpr=1,quality=1,half=false,skip=0,ema=.016,nf=0,T=0,still=false,visible=true,docVis=!document.hidden,raf=0,last=0,shown=false;
   var rect={x0:16,y0:128,x1:300,y1:260},enabled=true;
   var ball={x:200,y:190,vx:0,vy:0,r:16},moving=false,timing=false,t0=0,tStop=0,placed=false,flicked=false;
   var light={x:0,y:0,tx:0,ty:0},mouse={x:-999,y:-999},lastMove=-10,lastRip=-1,lastRX=-999,lastRY=-999,lastWake=0;
@@ -897,8 +899,8 @@ heroCtl=(function(){
 
   function resize(){
     var r=hero.getBoundingClientRect();W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    var area=W*H*dpr*dpr;if(area>1.4e6)dpr=Math.max(1,Math.sqrt(1.4e6/(W*H)));
+    dpr=Math.min(window.devicePixelRatio||1,2)*quality;
+    var area=W*H*dpr*dpr;if(area>.8e6)dpr=Math.sqrt(.8e6/(W*H));dpr=Math.max(.5,dpr);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
     var top=h1el.offsetTop+heroIn.offsetTop,room;
     rect.y0=130;rect.x1=W-16;
@@ -957,7 +959,10 @@ heroCtl=(function(){
   }
   function frame(now){
     raf=0;if(!want())return;
+    if(half&&(++skip&1)){raf=requestAnimationFrame(frame);return}
     var dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+    /* adaptive quality: slow devices get a lower render scale */
+    ema+=(Math.min(dt,.1)-ema)*.08;if(++nf%40===0&&ema>.034){if(quality>.5){quality*=.78;ema=.016;resize()}else if(!half){half=true;ema=.016}}
     if(T-lastMove>2.6){light.tx=W*(.5+.2*Math.sin(T*.33));light.ty=H*(.2+.06*Math.cos(T*.27))}
     var k=1-Math.exp(-dt*5);light.x+=(light.tx-light.x)*k;light.y+=(light.ty-light.y)*k;
     physics(dt);draw();
@@ -1031,7 +1036,15 @@ heroCtl=(function(){
   if('ResizeObserver' in window)new ResizeObserver(function(){resize()}).observe(hero);else addEventListener('resize',resize);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
   resize();sync();
+  }
+  waitCompile();
   return api;
+}
+/* start the scene once the page is idle so it never competes with first paint */
+(function(){
+  var boot=function(){setTimeout(function(){heroCtl=initHero()},700)};
+  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(boot,{timeout:1500});else setTimeout(boot,400)};
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
 })();
 
 /* ---------- illustrated parallax layers (transform only) ---------- */
