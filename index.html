@@ -153,6 +153,55 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .cap-cta{position:absolute;left:0;top:calc(100% + 42px);padding:14px 22px;font-size:.95rem;white-space:nowrap}
 @media(max-width:860px){.cap-cta{display:none}}
 
+/* mobile-first conversion bits */
+.feed{display:flex;align-items:center;gap:8px;min-height:30px;margin:-4px 0 12px;font-size:.82rem;color:var(--dim)}
+.feed i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,106,92,.6);animation:live 1.6s infinite;flex:none}
+@keyframes live{70%{box-shadow:0 0 0 9px rgba(255,106,92,0)}100%{box-shadow:0 0 0 0 rgba(255,106,92,0)}}
+.feed span{transition:opacity .3s,transform .4s var(--ease)}
+.feed span.sw{opacity:0;transform:translateY(6px)}
+.tile.flash{animation:flash 1s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,207,61,.8)}100%{box-shadow:0 0 0 14px rgba(255,207,61,0)}}
+.tn{display:flex;align-items:center;gap:6px}
+.tn svg{width:15px;height:15px;flex:none;opacity:.85}
+.spot{display:none}
+.leaks{padding:clamp(64px,9vw,120px) var(--pad);background:var(--b900)}
+.leaks h2{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.045em;line-height:.98;max-width:14em}
+.leak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.leak-grid article{padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(3,21,16,.45)}
+.leak-grid b{display:block;font:600 1.15rem var(--display);color:var(--red);margin-bottom:8px}
+.leak-grid p{color:var(--dim)}
+.leak-fix{margin-top:24px;font:600 clamp(1.1rem,2vw,1.4rem) var(--display);letter-spacing:-.02em;max-width:30em}
+.mbar{display:none}
+@media(max-width:860px){
+  .leak-grid{grid-template-columns:1fr}
+  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(3,21,16,0),rgba(3,21,16,.92) 40%);transform:translateY(110%);transition:transform .45s var(--ease);pointer-events:none}
+  .mbar.on{transform:none}
+  .mbar.on .btn{pointer-events:auto}
+  .mbar .btn{width:100%;justify-content:center;min-height:52px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+  body{padding-bottom:0}
+  .story[data-step="1"] .tile.focus{transform:scale(1.04)}
+  .story[data-step="1"] #floor{transform:none}
+  .story[data-step="1"] .spot{display:grid}
+  .spot{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:18px;background:#0a2a20;border:2px solid var(--yellow);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);animation:rise .5s var(--ease)}
+  .spot b{font:700 1.15rem var(--display)}
+  .spot small{display:block;color:var(--dim);font-size:.78rem}
+  .spot #spotT{font:700 1.7rem var(--display);color:var(--yellow);text-align:right}
+  .spot #spotA{grid-column:2;text-align:right;color:var(--dim);font-size:.85rem}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .tap-hint{font-size:.74rem;margin-top:8px;padding:4px 10px}
+  #floor{padding:11px}
+  #floor .ui-top{margin-bottom:8px}
+  #floor .ui-title{font-size:1.02rem}
+  #floor .pills{margin-bottom:8px}
+  #floor .feed{margin:-2px 0 8px;min-height:20px;font-size:.76rem}
+  #floor .tile{min-height:56px;padding:7px 10px}
+  #floor .tile .tn{font-size:.86rem}
+  #floor .tile .tt{font-size:1rem}
+  #floor .tile .ta{font-size:.7rem}
+  #floor .floor-grid{gap:6px}
+  #floor .preview-tag{margin-top:8px;font-size:.68rem}
+}
+
 /* light sheet */
 .sheet{position:relative;background:var(--paper);color:var(--paper-ink);border-radius:44px 44px 0 0;margin-top:-44px;padding:clamp(80px,11vw,160px) var(--pad) clamp(80px,11vw,150px);z-index:2}
 .sheet h2{font-size:clamp(2.4rem,7vw,6.4rem);letter-spacing:-.05em;line-height:.9;font-variation-settings:"wdth" 86;max-width:11em}
@@ -515,6 +564,18 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 </section>
 
+<!-- LEAKS -->
+<section class="leaks" id="leaks" aria-labelledby="leaksH">
+  <p class="kicker">Why game centres use it</p>
+  <h2 id="leaksH">Small leaks add up every night.</h2>
+  <div class="leak-grid">
+    <article><b>Forgotten timers</b><p>Someone finishes, nobody notes the time, and the last half hour is never billed.</p></article>
+    <article><b>Chai off the bill</b><p>Snacks and drinks are written on a slip, or not written at all.</p></article>
+    <article><b>Walk-outs and "pay later"</b><p>You cannot see who still owes money until the shift is over.</p></article>
+  </div>
+  <p class="leak-fix">PlayLedger puts all three on one screen, so nothing slips past the counter.</p>
+</section>
+
 <!-- STORY -->
 <section class="story" id="story" data-step="0" aria-label="How PlayLedger works">
   <div class="story-pin">
@@ -539,10 +600,12 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
             <div class="ui-collect"><span class="num" id="fCollect">₹0</span><small>still to collect</small></div>
           </div>
           <div class="pills" id="fPills"></div>
+          <div class="feed" id="feed" aria-live="off"><i></i><span id="feedTxt">Live from the counter</span></div>
           <div class="floor-grid" id="fGrid"></div>
           <div class="tap-hint">Try it: tap a table to start it, stop it or settle it.</div>
           <div class="preview-tag">Design preview with sample data. Timers shown at 8x speed.</div>
         </figure>
+        <div class="spot" id="spot" aria-hidden="true"><div><b>Snooker 2</b><small>Timer running, billed by the minute</small></div><div class="num" id="spotT">0:00:00</div><div class="num" id="spotA">₹0</div></div>
         <figure class="panel ui" id="bill" aria-label="Design preview of a combined bill with sample data">
           <div class="ui-top">
             <div><div class="ui-title">Snooker 2</div><div class="ui-sub">Table bill for Rohit</div></div>
@@ -674,6 +737,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 </section>
 </main>
 
+<div class="mbar" id="mbar"><a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a></div>
 <script>
 (function(){
 "use strict";
@@ -701,11 +765,18 @@ var amt=function(u){return u.st==='free'?0:Math.floor(el(u)/60)*u.rate+(u.food||
 var S2=units[1];
 
 /* ---------- floor ---------- */
+var userTouched=0;
+var ICON={
+ Snooker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+ PlayStation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.2 2L14.5 14h-5l-1.300 1.500A3 3 0 0 1 3 13.500V12a4 4 0 0 1 4-4Z"/><path d="M8 10.500v2M7 11.500h2"/></svg>',
+ Xbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.2 2L14.5 14h-5l-1.300 1.500A3 3 0 0 1 3 13.500V12a4 4 0 0 1 4-4Z"/><circle cx="16" cy="11" r=".8" fill="currentColor"/></svg>',
+ PC:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>'
+};
 var grid=$('#fGrid');
 units.forEach(function(u){
   var d=document.createElement('div');
   d.className='tile '+u.st+(u.focus?' focus':'');d.id='t_'+u.id;
-  d.innerHTML='<div><div class="tk">'+u.kind+'</div><div class="tn">'+u.name+'</div></div><div class="tt num"></div><div class="ta num"></div>';
+  d.innerHTML='<div><div class="tk">'+u.kind+'</div><div class="tn">'+ICON[u.kind]+u.name+'</div></div><div class="tt num"></div><div class="ta num"></div>';
   d.setAttribute('role','button');d.tabIndex=0;
   var flip=function(){
     var now=performance.now();
@@ -714,7 +785,8 @@ units.forEach(function(u){
     else{u.st='free';u.base=0;u.food=0}
     tick();
   };
-  d.addEventListener('click',flip);
+  u.flip=flip;
+  d.addEventListener('click',function(){userTouched=performance.now();flip()});
   d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
   grid.appendChild(d);
 });
@@ -727,6 +799,7 @@ function paintFloor(){
     else{pay++;collect+=amt(u);$('.tt',t).textContent=inr(amt(u));$('.ta',t).textContent='To collect, '+fmt(u.base)+' played'}
   });
   $('#fCollect').textContent=inr(collect);
+  var spT=$('#spotT');if(spT){spT.textContent=S2.st==='run'?fmt(el(S2)):S2.st==='pay'?'To collect':'Free';$('#spotA').textContent=S2.st==='free'?'':inr(amt(S2))+' so far'}
   $('#fPills').innerHTML='<span class="pill"><i style="background:var(--yellow)"></i>'+run+' running</span><span class="pill"><i style="background:var(--chalk)"></i>'+free+' free</span><span class="pill"><i style="background:var(--red)"></i>'+pay+' to pay</span>';
 }
 
@@ -769,6 +842,33 @@ function paintRail(){
 function tick(){paintFloor();paintBill();paintRail()}
 tick();setInterval(tick,250);
 
+/* ---------- live reel on the floor view ---------- */
+var snap=units.map(function(u){return {st:u.st,base:u.base,food:u.food}});
+var feedEl=$('#feedTxt'),feedI=0;
+function say(t,id){
+  feedEl.classList.add('sw');
+  setTimeout(function(){feedEl.textContent=t;feedEl.classList.remove('sw')},260);
+  var tl=id&&$('#t_'+id);if(tl){tl.classList.remove('flash');void tl.offsetWidth;tl.classList.add('flash')}
+}
+var U=function(id){return units.filter(function(x){return x.id===id})[0]};
+var script=[
+ function(){var u=U('s3');u.flip();say('Snooker 3 started. Timer is running.','s3')},
+ function(){var u=U('s1');u.food=(u.food||0)+20;say('Chai ₹20 added to Snooker 1.','s1')},
+ function(){var u=U('s4');var a=inr(amt(u));u.flip();say(a+' collected from Snooker 4. Table is free.','s4')},
+ function(){var u=U('x1');u.flip();say('Xbox 1 started. ₹3 a minute.','x1')},
+ function(){var u=U('c1');u.flip();say('PC 4 stopped. '+inr(amt(u))+' waiting to be paid.','c1')},
+ function(){var u=U('p2');var a=inr(amt(u));u.flip();say(a+' collected from PlayStation 2.','p2')},
+ function(){units.forEach(function(u,i){u.st=snap[i].st;u.base=snap[i].base;u.food=snap[i].food});tick();say('Live from the counter')}
+];
+var reelOn=false,floorEl=$('#floor');
+setInterval(function(){
+  if(RM||document.hidden||!reelOn)return;
+  if(performance.now()-userTouched<7000)return;
+  if(step!==0)return;
+  script[feedI++%script.length]();tick();
+},2600);
+new IntersectionObserver(function(en){reelOn=en[0].isIntersecting},{threshold:.35}).observe(floorEl);
+
 /* ---------- word reveal ---------- */
 var wp=$('#words');
 var words=wp.textContent.trim().split(/\s+/);
@@ -785,7 +885,7 @@ function setStep(n){
 }
 function zoomTarget(){
   var f=$('#floor'),t=$('#t_s2');
-  var s=innerWidth<860?1.7:1.45;
+  var s=innerWidth<860?1:1.45;
   var fw=f.offsetWidth,fh=f.offsetHeight;
   var cx=t.offsetLeft+t.offsetWidth/2,cy=t.offsetTop+t.offsetHeight/2;
   story.style.setProperty('--s',s);
@@ -1293,7 +1393,13 @@ function paintV2(){
   coin.style.transform='translate3d('+(x-32)+'px,'+(yy-32)+'px,0) scale('+(sc*flip).toFixed(3)+','+sc.toFixed(3)+') rotate('+(p*260).toFixed(1)+'deg)';
 }
 var pxTick=false;
-function onScrollV2(){
+var mbar=$('#mbar'),bookEl=$('#book'),pricingEl=$('#pricing');
+function paintBar(){
+  var vh=innerHeight,br=bookEl.getBoundingClientRect(),pr=pricingEl.getBoundingClientRect();
+  var past=scrollY>vh*.9,atClose=br.top<vh*.6,atPrice=pr.top<vh*.5&&pr.bottom>vh*.3;
+  mbar.classList.toggle('on',past&&!atClose&&!storyOn);
+}
+function onScrollV2(){paintBar();
   var sr=story.getBoundingClientRect(),vh=innerHeight;
   storyOn=sr.bottom>0&&sr.top<vh;storyP=Math.min(1,Math.max(0,-sr.top/(sr.height-vh)));
   paintV2();
