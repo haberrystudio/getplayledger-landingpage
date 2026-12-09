@@ -146,6 +146,13 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .preview-tag{display:inline-flex;margin-top:14px;font-size:.78rem;color:var(--faint);gap:8px;align-items:center}
 .preview-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
 
+.tile{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .7s,transform .25s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
+.tap-hint{display:inline-flex;margin-top:14px;font:600 .82rem var(--display);color:#201600;background:var(--yellow);padding:5px 12px;border-radius:999px}
+.cap-cta{position:absolute;left:0;top:calc(100% + 42px);padding:14px 22px;font-size:.95rem;white-space:nowrap}
+@media(max-width:860px){.cap-cta{display:none}}
+
 /* light sheet */
 .sheet{position:relative;background:var(--paper);color:var(--paper-ink);border-radius:44px 44px 0 0;margin-top:-44px;padding:clamp(80px,11vw,160px) var(--pad) clamp(80px,11vw,150px);z-index:2}
 .sheet h2{font-size:clamp(2.4rem,7vw,6.4rem);letter-spacing:-.05em;line-height:.9;font-variation-settings:"wdth" 86;max-width:11em}
@@ -453,16 +460,17 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <div class="story-pin">
     <div class="lamp" aria-hidden="true"></div>
     <div class="layer back" aria-hidden="true">
-      <span class="px spx" data-d="-.5" data-r="-14" style="left:36%;top:8%;--w:78px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-token"/></svg></span>
+      <span class="px spx" data-d="-.5" data-r="-14" style="left:36%;top:14%;--w:78px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-token"/></svg></span>
       <span class="px spx m-hide" data-d=".35" data-r="18" style="right:3%;top:70%;--w:96px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-ball"/></svg></span>
-      <span class="px spx m-hide" data-d="-.4" data-r="-24" style="left:2%;top:4%;--w:110px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chalk"/></svg></span>
+      <span class="px spx m-hide" data-d="-.4" data-r="-24" style="left:2%;top:12%;--w:110px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chalk"/></svg></span>
     </div>
     <div class="story-grid">
       <div class="caps" id="caps">
-        <div class="cap on"><span class="n">01</span><h2>See the whole floor.</h2><p>Which table is free, what is running, who still has to pay. One screen, one glance.</p></div>
+        <div class="cap on"><span class="n">01</span><h2>See which table is earning.</h2><p>Free, running or waiting to pay. One glance from the counter, even on a packed Saturday night.</p></div>
         <div class="cap"><span class="n">02</span><h2>Start a timer. Walk away.</h2><p>Snooker, PlayStation, Xbox or PC. Each one runs its own clock and bills by the minute.</p></div>
         <div class="cap"><span class="n">03</span><h2>One bill for game and chai.</h2><p>Food and drink orders land on the same bill as the game time. Stop the timer and the total is ready.</p></div>
         <div class="steps" id="steps" style="position:absolute;left:0;top:calc(100% + 10px)"><i></i><i></i><i></i></div>
+        <a class="btn btn-primary cap-cta" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener">Book a demo on WhatsApp</a>
       </div>
       <div class="stage" id="stage">
         <figure class="panel ui" id="floor" aria-label="Design preview of the live floor view with sample data">
@@ -472,6 +480,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
           </div>
           <div class="pills" id="fPills"></div>
           <div class="floor-grid" id="fGrid"></div>
+          <div class="tap-hint">Try it: tap a table to start it, stop it or settle it.</div>
           <div class="preview-tag">Design preview with sample data. Timers shown at 8x speed.</div>
         </figure>
         <figure class="panel ui" id="bill" aria-label="Design preview of a combined bill with sample data">
@@ -487,8 +496,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       </div>
     </div>
     <div class="layer front" aria-hidden="true">
-      <span class="px spx m-hide" data-d="1.1" data-r="8" style="left:calc(36% - 78px);bottom:6%;--w:100px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chai"/></svg></span>
-      <span class="px spx m-hide" data-d="-1.3" data-r="-10" style="right:2%;top:12%;--w:104px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-tag"/></svg></span>
+      <span class="px spx m-hide" data-d="-.6" data-r="8" style="left:calc(36% - 78px);bottom:12%;--w:100px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chai"/></svg></span>
+      <span class="px spx m-hide" data-d="-.6" data-r="-10" style="right:2%;top:16%;--w:104px"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-tag"/></svg></span>
     </div>
     <div class="coin" id="coin" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120"><use href="#i-coin"/></svg></div>
     <div class="landed-chip" id="landedChip" aria-hidden="true">Logged on the bill</div>
@@ -611,11 +620,11 @@ var SPEED=8, T0=performance.now();
 var units=[
  {id:'s1',name:'Snooker 1',kind:'Snooker',rate:4,base:2890,st:'run'},
  {id:'s2',name:'Snooker 2',kind:'Snooker',rate:4,base:4320,st:'run',focus:1},
- {id:'s3',name:'Snooker 3',kind:'Snooker',st:'free'},
+ {id:'s3',name:'Snooker 3',kind:'Snooker',rate:4,st:'free'},
  {id:'s4',name:'Snooker 4',kind:'Snooker',rate:4,base:5400,st:'pay',food:140},
  {id:'p1',name:'PlayStation 1',kind:'PlayStation',rate:3,base:2180,st:'run'},
  {id:'p2',name:'PlayStation 2',kind:'PlayStation',rate:3,base:7500,st:'pay',food:60},
- {id:'x1',name:'Xbox 1',kind:'Xbox',st:'free'},
+ {id:'x1',name:'Xbox 1',kind:'Xbox',rate:3,st:'free'},
  {id:'c1',name:'PC 4',kind:'PC',rate:2,base:1325,st:'run'}
 ];
 var el=function(u){return u.st==='run'?u.base+(performance.now()-T0)/1000*SPEED:(u.base||0)};
@@ -628,12 +637,22 @@ units.forEach(function(u){
   var d=document.createElement('div');
   d.className='tile '+u.st+(u.focus?' focus':'');d.id='t_'+u.id;
   d.innerHTML='<div><div class="tk">'+u.kind+'</div><div class="tn">'+u.name+'</div></div><div class="tt num"></div><div class="ta num"></div>';
+  d.setAttribute('role','button');d.tabIndex=0;
+  var flip=function(){
+    var now=performance.now();
+    if(u.st==='free'){u.base=-(now-T0)/1000*SPEED;u.st='run';u.food=0}
+    else if(u.st==='run'){u.base=el(u);u.st='pay'}
+    else{u.st='free';u.base=0;u.food=0}
+    tick();
+  };
+  d.addEventListener('click',flip);
+  d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
   grid.appendChild(d);
 });
 function paintFloor(){
   var run=0,free=0,pay=0,collect=0;
   units.forEach(function(u){
-    var t=$('#t_'+u.id);
+    var t=$('#t_'+u.id);t.className='tile '+u.st+(u.focus?' focus':'');
     if(u.st==='free'){free++;$('.tt',t).textContent='Free';$('.ta',t).textContent='Ready to play'}
     else if(u.st==='run'){run++;$('.tt',t).textContent=fmt(el(u));$('.ta',t).textContent=inr(amt(u))+' so far'}
     else{pay++;collect+=amt(u);$('.tt',t).textContent=inr(amt(u));$('.ta',t).textContent='To collect, '+fmt(u.base)+' played'}
@@ -1189,7 +1208,7 @@ function paintV2(){
       var off;
       if(o.s){if(!storyOn)return;off=(.5-storyP)*vh*.9}
       else{off=vh/2-(o.cy-y);if(Math.abs(off)>vh*1.5)return}
-      t=off*o.d*.35;rot=o.r+off*.006*(o.d<0?-1:1);
+      t=off*o.d*(o.s?.2:.35);rot=o.r+off*.006*(o.d<0?-1:1);
     }
     o.e.style.transform='translate3d(0,'+t.toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg)';
   });
