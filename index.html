@@ -256,6 +256,45 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .pnote{margin-top:28px;display:grid;gap:4px;font-size:1.1rem}
 .pnote span{color:var(--dim);font-style:italic;font-size:.95rem}
 
+/* clarity: what it is, photos, faq */
+.nav-links{display:flex;gap:6px;margin-left:auto;margin-right:18px}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font-size:.95rem;color:var(--dim);transition:color .3s,background .3s}
+.nav-links a:hover{color:var(--ink);background:rgba(233,242,236,.08)}
+@media(max-width:860px){.nav-links{display:none}}
+.eyebrow{font:600 clamp(.85rem,1.2vw,1.05rem) var(--display);letter-spacing:.01em;color:var(--yellow);margin-bottom:clamp(14px,2vw,24px);max-width:34em}
+.what{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(72px,10vw,140px) var(--pad);background:var(--b950)}
+.what-photo{border-radius:32px;overflow:hidden;aspect-ratio:3/4;max-height:640px;box-shadow:0 40px 100px -30px rgba(0,0,0,.7);border:1px solid var(--line)}
+.what-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.kicker{font:600 1rem var(--display);color:var(--yellow);margin-bottom:14px}
+.what h2{font-size:clamp(2.2rem,5.4vw,4.6rem);letter-spacing:-.045em;line-height:.95}
+.what .lead{margin-top:20px;color:var(--dim);max-width:34em;font-size:clamp(1.05rem,1.4vw,1.25rem)}
+.what-steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin:28px 0}
+.what-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.what-steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:#201600;font:700 1.1rem var(--display);display:grid;place-items:center}
+.what-steps b{font:600 1.15rem var(--display);letter-spacing:-.01em}
+.what-steps span{color:var(--dim)}
+.what-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pricing .what-cta{margin-top:28px}
+@media(max-width:860px){.eyebrow{display:none}.what{grid-template-columns:1fr}.what-photo{aspect-ratio:4/3;max-height:340px}.what-cta .btn{width:100%;justify-content:center}}
+.pl{isolation:isolate}
+.pl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transition:opacity .6s,transform 1.2s var(--ease)}
+.pl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,21,16,.25),rgba(3,21,16,.88))}
+.pl[aria-expanded="true"] .pl-img{opacity:.8;transform:scale(1.04)}
+.pl:nth-child(2) .pl-img{object-position:70% 50%}
+.pl:nth-child(3) .pl-img{object-position:95% 50%;transform:scaleX(-1)}
+.pl:nth-child(3)[aria-expanded="true"] .pl-img{transform:scaleX(-1) scale(1.04)}
+.close-img{position:absolute;right:0;top:0;width:min(46%,560px);height:100%;object-fit:cover;opacity:.28;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+@media(max-width:860px){.close-img{width:100%;opacity:.14;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}}
+.faq{margin-top:clamp(48px,7vw,88px);max-width:760px}
+.faq h3{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.04em;margin-bottom:12px}
+.faq details{border-top:1px solid var(--line);padding:0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font:600 1.1rem var(--display);letter-spacing:-.01em;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--yellow);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--dim);padding:0 0 18px;max-width:40em}
+
 /* hero scene (WebGL) */
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .hero.gl .scene{opacity:1}
@@ -419,6 +458,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="rgba(233,242,236,.25)" stroke-width="7"/><circle cx="32" cy="32" r="22" fill="none" stroke="#ffcf3d" stroke-width="7" stroke-linecap="round" stroke-dasharray="100 140" transform="rotate(-90 32 32)"/></svg>
     PlayLedger
   </a>
+  <nav class="nav-links" aria-label="Page sections"><a href="#what">What it is</a><a href="#features">Features</a><a href="#pricing">Pricing</a></nav>
   <a class="btn" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener">Book a demo</a>
 </header>
 
@@ -435,6 +475,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <button class="ball-handle" id="ballHandle" type="button" aria-label="Cue ball on the pool table. Drag back and let go to take a shot, or press Enter. Arrow keys shoot in a direction." hidden></button>
   <button class="still" id="still" type="button" aria-pressed="false" hidden>Hold the scene still</button>
   <div class="hero-in">
+    <p class="eyebrow">Billing software for snooker clubs, gaming cafes and gaming zones in India</p>
     <h1 id="h1"><span class="ln"><span>Every minute</span></span><span class="ln"><span>on the floor</span></span><span class="ln"><span>is on the bill.</span></span></h1>
     <div class="hero-row">
       <p class="hero-sub"><strong>PlayLedger</strong> is billing software for snooker clubs, gaming cafes and gaming zones across India. Live timers for every table and console. Chai and snacks on the same bill.</p>
@@ -453,6 +494,25 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 <!-- STATEMENT -->
 <section class="statement" aria-label="Why PlayLedger">
   <p id="words">Chai at 9:40. Table 4 at 10:15. A rematch nobody timed. PlayLedger keeps count of every minute, so your counter never has to.</p>
+</section>
+
+<!-- WHAT IS IT -->
+<section class="what" id="what" aria-labelledby="whatH">
+  <figure class="what-photo"><img src="assets/snooker-rack.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Rows of snooker and pool tables in a dimly lit club, with a rack of balls on the nearest table"></figure>
+  <div class="what-text">
+    <p class="kicker">What is PlayLedger?</p>
+    <h2 id="whatH">The billing counter for your game centre.</h2>
+    <p class="lead">PlayLedger is software that runs on your counter. It times every table, console and PC, adds food and drinks to the same bill, and shows who still has to pay. No notebook, no missed minutes, no arguments at the till.</p>
+    <ol class="what-steps">
+      <li><b>Start a timer</b><span>Snooker, pool, PlayStation, Xbox or PC. Each runs its own clock.</span></li>
+      <li><b>Add chai and snacks</b><span>Orders land on the same bill as the game time.</span></li>
+      <li><b>Stop and collect</b><span>The total is ready. Unpaid bills stay on screen until you settle them.</span></li>
+    </ol>
+    <div class="what-cta">
+      <a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+  </div>
 </section>
 
 <!-- STORY -->
@@ -553,9 +613,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <div style="margin-top:clamp(80px,11vw,170px)">
     <h2>Whatever you call your floor.</h2>
     <div class="places" id="places">
-      <button class="pl" aria-expanded="true" style="--c:var(--yellow)"><span class="tag"></span><div class="pl-bottom"><h3>Snooker clubs</h3><div class="body"><p>Long frames, longer nights. Every table runs its own clock, and every clock ends on a bill.</p></div></div></button>
-      <button class="pl" aria-expanded="false" style="--c:var(--chalk)"><span class="tag"></span><div class="pl-bottom"><h3>Gaming cafes</h3><div class="body"><p>PCs, PlayStations and Xbox side by side. Same screen, same bill, and no notebook at the counter.</p></div></div></button>
-      <button class="pl" aria-expanded="false" style="--c:var(--red)"><span class="tag"></span><div class="pl-bottom"><h3>Gaming zones</h3><div class="body"><p>Walk-ins come and go all day. See what is running, what is free and who still owes you.</p></div></div></button>
+      <button class="pl" aria-expanded="true" style="--c:var(--yellow)"><img class="pl-img" src="assets/snooker-play.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><span class="tag"></span><div class="pl-bottom"><h3>Snooker clubs</h3><div class="body"><p>Long frames, longer nights. Every table runs its own clock, and every clock ends on a bill.</p></div></div></button>
+      <button class="pl" aria-expanded="false" style="--c:var(--chalk)"><img class="pl-img" src="assets/gaming-cafe.webp" width="900" height="600" loading="lazy" decoding="async" alt=""><span class="tag"></span><div class="pl-bottom"><h3>Gaming cafes</h3><div class="body"><p>PCs, PlayStations and Xbox side by side. Same screen, same bill, and no notebook at the counter.</p></div></div></button>
+      <button class="pl" aria-expanded="false" style="--c:var(--red)"><img class="pl-img" src="assets/gaming-cafe.webp" width="900" height="600" loading="lazy" decoding="async" alt=""><span class="tag"></span><div class="pl-bottom"><h3>Gaming zones</h3><div class="body"><p>Walk-ins come and go all day. See what is running, what is free and who still owes you.</p></div></div></button>
     </div>
   </div>
 </section>
@@ -575,10 +635,19 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     </table>
   </div>
   <p class="pnote"><strong>GST extra on all plans.</strong><span>*Proposed monthly rates.</span></p>
+  <div class="what-cta"><a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a></div>
+  <div class="faq">
+    <h3>Questions owners ask</h3>
+    <details><summary>What is PlayLedger?</summary><p>Billing and management software for snooker clubs, gaming cafes and gaming zones. It runs timers for every table and machine and puts game time and food on one bill.</p></details>
+    <details><summary>Who is it for?</summary><p>Anyone who bills by the minute or the hour: snooker and pool clubs, PlayStation and Xbox lounges, PC cafes and walk-in gaming zones.</p></details>
+    <details><summary>How much does it cost?</summary><p>Single Center is ₹599 a month or ₹5,999 a year. Owner, for up to 4 centers, is ₹1,199 a month or ₹11,999 a year. GST is extra, and the monthly rates are proposed.</p></details>
+    <details><summary>How do I get started?</summary><p>Message us on WhatsApp to book a demo. We will walk you through it, built around your tables and your menu.</p></details>
+  </div>
 </section>
 
 <!-- CLOSE -->
 <section class="close" id="book">
+  <img class="close-img" src="assets/snooker-play.webp" width="900" height="900" loading="lazy" decoding="async" alt="">
   <h2>Show us your floor.</h2>
   <p class="lead">PlayLedger is going live soon. Message us on WhatsApp and we will walk you through it on a demo, built around your tables and your menu.</p>
   <a class="btn btn-primary magnetic" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener">
@@ -601,7 +670,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <a href="mailto:info@haberrystudio.com"><small>Email</small><span>info@haberrystudio.com</span></a>
     <a href="https://www.instagram.com/getplayledger/" target="_blank" rel="noopener"><small>Instagram</small><span>@getplayledger</span></a>
   </div>
-  <div class="foot"><span>PlayLedger is a product of Haberry.</span><span>Screens on this page are design previews with sample data.</span></div>
+  <div class="foot"><span>PlayLedger is a product of Haberry.</span><span>Screens on this page are design previews with sample data. Photos from Unsplash.</span></div>
 </section>
 </main>
 
