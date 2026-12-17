@@ -734,6 +734,63 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   .ln>span{transform:none}.hero-sub,.hero-cta{opacity:1;transform:none}
   .statement p span{opacity:1}
 }
+
+/* polish pass */
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.02}
+.hero h1{font-weight:700;letter-spacing:-.012em;word-spacing:.04em;line-height:.94;font-size:clamp(2.7rem,9.4vw,9.5rem)}
+.demo h2,.what h2,.leaks h2,.sheet h2,.pricing h2{font-size:clamp(2.1rem,4.6vw,4rem);letter-spacing:-.015em;line-height:1.04}
+.cap h2{font-size:clamp(2.1rem,4vw,3.6rem);letter-spacing:-.015em}
+.bx h3{font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.01em;line-height:1.08}
+.pl h3,.faq h3{letter-spacing:-.01em}
+.statement p{letter-spacing:-.015em;line-height:1.12}
+.close h2{font-size:clamp(2.8rem,8vw,7rem);letter-spacing:-.02em;line-height:.98}
+.kicker,.eyebrow{font:500 .95rem var(--body);letter-spacing:0;color:var(--dim)}
+/* less empty space */
+.statement{padding-block:clamp(64px,8vw,120px)}
+.close{padding-top:clamp(80px,8vw,120px)}
+/* shape: full pill stays on main buttons only */
+.pill,.tabs button,.mi,.pay-row button,.chip,.g-btn,.still,.nav-links a,.tap-hint,.landed-chip{border-radius:8px}
+/* two feature cards become bill paper, palette stays in the details */
+.bx.yel,.bx.chalk{background:#fbfaf4;color:var(--paper-ink);border:1px solid rgba(6,32,26,.1)}
+.bx.yel .widget{background:#fff0bd;border-color:transparent}
+.bx.chalk .widget{color:var(--ink)}
+/* floating decoration removed */
+.px{display:none}
+/* pricing */
+.ptable .yr{background:rgba(233,242,236,.05);color:var(--ink)}
+.ptable thead .yr{background:transparent}
+/* photos */
+.pl-img{opacity:.9;filter:brightness(1.3)}
+.pl[aria-expanded="true"] .pl-img{opacity:1}
+.pl::before{background:linear-gradient(180deg,rgba(3,21,16,0) 30%,rgba(3,21,16,.9))}
+@media(min-width:1000px){
+  .pricing{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:clamp(32px,4vw,64px);align-content:start}
+  .pricing>*{grid-column:1}
+  .pricing>h2,.pricing>.lead{grid-column:1/-1}
+  .pricing>.ptable-wrap{max-width:none}
+  .pricing>.worth{grid-column:2;grid-row:3/span 3;align-self:start;margin-top:clamp(32px,5vw,56px)}
+  .pricing>.faq{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);column-gap:clamp(32px,4vw,64px);align-content:start}
+  .faq>h3{grid-row:1/span 6}
+  .faq>details{grid-column:2}
+  .close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-content:start}
+  .close>h2,.close>.contacts,.close>.foot{grid-column:1/-1}
+  .close>.lead{grid-column:1;grid-row:2}
+  .close>.btn{grid-column:1;grid-row:3;justify-self:start;align-self:start}
+  .close>.hop{grid-column:2;grid-row:2/span 2;align-self:start;width:100%;margin-top:28px}
+}
+@media(max-width:860px){
+  .hero h1{font-size:13.2vw}
+  .cap h2{font-size:1.9rem}
+  .still{left:auto;right:var(--pad);font-size:.78rem;padding:0 12px}
+}
+h2,h3{text-wrap:balance}
+.close>h2{grid-row:1}
+@media(min-width:1000px){.pricing>.worth{flex-direction:column;align-items:flex-start}}
+@media(max-width:860px){.pl::before{background:linear-gradient(180deg,rgba(3,21,16,.15),rgba(3,21,16,.85) 55%,rgba(3,21,16,.94))}}
+.close>.close-img{position:absolute}
+.close>.close-img{z-index:0}
+@media(min-width:1000px){.pricing>.worth{display:flex;flex-direction:column;align-items:flex-start}}
+@media(max-width:400px){.close .btn{padding:18px 20px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -827,7 +884,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <button class="still" id="still" type="button" aria-pressed="false" hidden>Hold the scene still</button>
   <div class="hero-in">
     <p class="eyebrow">Billing software for snooker clubs, gaming cafes and gaming zones in India</p>
-    <h1 id="h1"><span class="ln"><span>Every minute</span></span><span class="ln"><span>on the floor</span></span><span class="ln"><span>is on the bill.</span></span></h1>
+    <h1 id="h1"><span class="ln"><span>Every minute</span></span><span class="ln"><span>on the floor</span></span><span class="ln"><span>is on the bill</span></span></h1>
     <div class="hero-row">
       <p class="hero-sub"><strong>PlayLedger</strong> is billing software for snooker clubs, gaming cafes and gaming zones across India. Live timers for every table and console. Chai and snacks on the same bill.</p>
       <div class="hero-cta">
@@ -835,7 +892,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>
           Book a demo on WhatsApp
         </a>
-        <span class="hero-note">Going live soon. Demo slots are open now. Booking a demo is free.</span>
+        <span class="hero-note">Ready to use now. Book a demo to see it on your own tables and menu. Booking a demo is free.</span>
       </div>
     </div>
   </div>
@@ -851,14 +908,14 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 <section class="demo" id="demo" aria-labelledby="demoH">
   <div class="demo-copy">
     <p class="kicker">Watch it work</p>
-    <h2 id="demoH">One game. Four taps. Bill ready.</h2>
+    <h2 id="demoH">One game. Four taps. Bill ready</h2>
     <ol class="demo-steps" id="dSteps">
       <li><b>1</b><span>Tap <em>Start</em>. The timer runs.</span></li>
       <li><b>2</b><span>Tap <em>Chai</em>. It goes on the bill.</span></li>
       <li><b>3</b><span>Tap <em>Stop</em>. The total is ready.</span></li>
       <li><b>4</b><span>Tap <em>Paid</em>. Done.</span></li>
     </ol>
-    <a class="btn btn-primary demo-cta" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a free demo on WhatsApp</a>
+    <a class="btn btn-primary demo-cta" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a>
   </div>
   <div class="demo-rec">
     <div class="phone" aria-hidden="true">
@@ -908,7 +965,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <figure class="what-photo"><img src="assets/snooker-rack.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Rows of snooker and pool tables in a dimly lit club, with a rack of balls on the nearest table"></figure>
   <div class="what-text">
     <p class="kicker">What is PlayLedger?</p>
-    <h2 id="whatH">The billing counter for your game centre.</h2>
+    <h2 id="whatH">The billing counter for your game centre</h2>
     <p class="lead">PlayLedger is software that runs on your counter. It times every table, console and PC, adds food and drinks to the same bill, and shows who still has to pay. No notebook, no missed minutes, no arguments at the till.</p>
     <ol class="what-steps">
       <li><b>Start a timer</b><span>Snooker, pool, PlayStation, Xbox or PC. Each runs its own clock.</span></li>
@@ -926,7 +983,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 <!-- LEAKS -->
 <section class="leaks" id="leaks" aria-labelledby="leaksH">
   <p class="kicker">Why game centres use it</p>
-  <h2 id="leaksH">Small leaks add up every night.</h2>
+  <h2 id="leaksH">Small leaks add up every night</h2>
   <div class="leak-grid">
     <article><b>Forgotten timers</b><p>Someone finishes, nobody notes the time, and the last half hour is never billed.</p></article>
     <article><b>Chai off the bill</b><p>Snacks and drinks are written on a slip, or not written at all.</p></article>
@@ -946,9 +1003,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     </div>
     <div class="story-grid">
       <div class="caps" id="caps">
-        <div class="cap on"><span class="n">01</span><h2>See which table is earning.</h2><p>Free, running or waiting to pay. One glance from the counter, even on a packed Saturday night.</p></div>
-        <div class="cap"><span class="n">02</span><h2>Start a timer. Walk away.</h2><p>Snooker, PlayStation, Xbox or PC. Each one runs its own clock and bills by the minute.</p></div>
-        <div class="cap"><span class="n">03</span><h2>One bill for game and chai.</h2><p>Food and drink orders land on the same bill as the game time. Stop the timer and the total is ready.</p></div>
+        <div class="cap on"><span class="n">01</span><h2>See which table is earning</h2><p>Free, running or waiting to pay. One glance from the counter, even on a packed Saturday night.</p></div>
+        <div class="cap"><span class="n">02</span><h2>Start a timer. Walk away</h2><p>Snooker, PlayStation, Xbox or PC. Each one runs its own clock and bills by the minute.</p></div>
+        <div class="cap"><span class="n">03</span><h2>One bill for game and chai</h2><p>Food and drink orders land on the same bill as the game time. Stop the timer and the total is ready.</p></div>
         <div class="steps" id="steps" style="position:absolute;left:0;top:calc(100% + 10px)"><i></i><i></i><i></i></div>
         <a class="btn btn-primary cap-cta" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener">Book a demo on WhatsApp</a>
       </div>
@@ -1000,11 +1057,11 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
     <span class="px m-hide" data-d=".4" data-r="10" style="right:2%;top:57%;--w:clamp(70px,9vw,130px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chai"/></svg></span>
     <span class="px m-hide" data-d="-.25" data-r="-14" style="left:1%;top:73%;--w:clamp(70px,9vw,130px)"><svg class="ill" width="120" height="120" viewBox="0 0 120 120"><use href="#i-chalk"/></svg></span>
   </div>
-  <h2>Built for how a floor really runs.</h2>
+  <h2>Built for how a floor really runs</h2>
   <p class="lead">Four things every owner asks us about. Try them below with sample numbers.</p>
   <div class="bento">
     <article class="bx dark b1">
-      <h3>The clock bills<br>by the minute.</h3>
+      <h3>The clock bills<br>by the minute</h3>
       <p class="s">No rounding up to the hour, no arguments about when the frame began.</p>
       <div class="widget">
         <div class="range-top"><big id="rAmt">₹288</big><span id="rTime">1h 12m on a snooker table</span></div>
@@ -1013,7 +1070,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       </div>
     </article>
     <article class="bx yel b2">
-      <h3>Chai goes on the same bill.</h3>
+      <h3>Chai goes on the same bill</h3>
       <p class="s">Tap what they ordered. It joins the game time on one bill.</p>
       <div class="widget">
         <div class="menu" id="menu"></div>
@@ -1021,7 +1078,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       </div>
     </article>
     <article class="bx chalk b3">
-      <h3>Know who still has to pay.</h3>
+      <h3>Know who still has to pay</h3>
       <p class="s">Stopped timers with money pending stay on screen until you settle them.</p>
       <div class="widget" style="background:#06241b;color:var(--ink)">
         <div class="pay-total" id="ptot"><span class="tiny" style="margin:0">Still to collect</span><strong class="num" id="pAmt">₹0</strong></div>
@@ -1029,7 +1086,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
       </div>
     </article>
     <article class="bx dark b4">
-      <h3>Every table and machine, one screen.</h3>
+      <h3>Every table and machine, one screen</h3>
       <p class="s">Snooker tables, PlayStations, Xbox consoles and PCs sit in one view, ranked by what needs you first.</p>
       <div class="widget">
         <div class="dev" id="dev"></div>
@@ -1039,7 +1096,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   </div>
 
   <div style="margin-top:clamp(80px,11vw,170px)">
-    <h2>Whatever you call your floor.</h2>
+    <h2>Whatever you call your floor</h2>
     <div class="places" id="places">
       <button class="pl" aria-expanded="true" style="--c:var(--yellow)"><img class="pl-img" src="assets/snooker-play.webp" width="900" height="900" loading="lazy" decoding="async" alt=""><span class="tag"></span><div class="pl-bottom"><h3>Snooker clubs</h3><div class="body"><p>Long frames, longer nights. Every table runs its own clock, and every clock ends on a bill.</p></div></div></button>
       <button class="pl" aria-expanded="false" style="--c:var(--chalk)"><img class="pl-img" src="assets/gaming-cafe.webp" width="900" height="600" loading="lazy" decoding="async" alt=""><span class="tag"></span><div class="pl-bottom"><h3>Gaming cafes</h3><div class="body"><p>PCs, PlayStations and Xbox side by side. Same screen, same bill, and no notebook at the counter.</p></div></div></button>
@@ -1065,7 +1122,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
   <p class="pnote"><strong>GST extra on all plans.</strong><span>*Proposed monthly rates.</span></p>
   <div class="worth">
     <div class="worth-big"><b>₹20</b><span>a day</span></div>
-    <div class="worth-txt"><h3>About the price of one chai a day.</h3><p>₹599 a month works out to about ₹20 a day. At ₹4 a minute, one forgotten half hour is ₹120. Catch five of those in a month and the plan has paid for itself.</p><small>Example using the sample rate on this page.</small></div>
+    <div class="worth-txt"><h3>About the price of one chai a day</h3><p>₹599 a month works out to about ₹20 a day. At ₹4 a minute, one forgotten half hour is ₹120. Catch five of those in a month and the plan has paid for itself.</p><small>Example using the sample rate on this page.</small></div>
   </div>
   <div class="what-cta"><a class="btn btn-primary" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>Book a demo on WhatsApp</a></div>
   <ul class="trust"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booking a demo is free</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Talk to a real person on WhatsApp</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made for Indian game centres, priced in rupees</li></ul>
@@ -1081,8 +1138,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 <!-- CLOSE -->
 <section class="close" id="book">
   <img class="close-img" src="assets/snooker-play.webp" width="900" height="900" loading="lazy" decoding="async" alt="">
-  <h2>Show us your floor.</h2>
-  <p class="lead">PlayLedger is going live soon. Message us on WhatsApp and we will walk you through it on a demo, built around your tables and your menu.</p>
+  <h2>Show us your floor</h2>
+  <p class="lead">PlayLedger is ready to use now. Message us on WhatsApp and we will walk you through it on a demo, built around your tables and your menu.</p>
   <a class="btn btn-primary magnetic" data-wa href="https://wa.me/918590186881?text=Hi%20Haberry%20team%2C%20I%27d%20like%20to%20book%20a%20demo%20of%20PlayLedger%20for%20my%20game%20centre.%0A%0AName%3A%0ACentre%20and%20city%3A%0ATables%2C%20consoles%20and%20PCs%3A" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.5Z"/><path d="M9 9.5c.4 2.3 2.3 4.3 5 5l1.2-1.2-1.9-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.9Z" fill="currentColor" stroke="none"/></svg>
     Book a demo on WhatsApp
